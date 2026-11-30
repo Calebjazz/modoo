@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../shared/widgets/tag_chip.dart';
@@ -33,6 +34,7 @@ class StudioViewport extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return DragTarget<StudioGarment>(
       onWillAcceptWithDetails: (_) => true,
       onAcceptWithDetails: (details) => onDropGarment(details.data),
@@ -104,20 +106,20 @@ class StudioViewport extends StatelessWidget {
                   children: [
                     _ViewportAction(
                       icon: Icons.wb_sunny_outlined,
-                      label: 'Key',
-                      onTap: () => onFeatureTap('Studio lighting'),
+                      label: l10n.viewportKey,
+                      onTap: () => onFeatureTap(l10n.featureStudioLighting),
                     ),
                     const SizedBox(height: 7),
                     _ViewportAction(
                       icon: Icons.accessibility_new_rounded,
-                      label: 'Pose',
-                      onTap: () => onFeatureTap('Pose controls'),
+                      label: l10n.viewportPose,
+                      onTap: () => onFeatureTap(l10n.featurePoseControls),
                     ),
                     const SizedBox(height: 7),
                     _ViewportAction(
                       icon: Icons.grain_rounded,
-                      label: 'Mesh',
-                      onTap: () => onFeatureTap('Mesh controls'),
+                      label: l10n.viewportMesh,
+                      onTap: () => onFeatureTap(l10n.featureMeshControls),
                     ),
                   ],
                 ),
@@ -126,7 +128,7 @@ class StudioViewport extends StatelessWidget {
                 left: 10,
                 bottom: 10,
                 child: TagChip(
-                  'Preview only · Unity offline',
+                  l10n.previewOnlyUnityOffline,
                   variant: TagChipVariant.dark,
                   leading: const StatusDot(color: AppColors.white),
                 ),
@@ -152,9 +154,9 @@ class StudioViewport extends StatelessWidget {
                       color: AppColors.white.withValues(alpha: 0.35),
                       border: Border.all(color: AppColors.black, width: 2),
                     ),
-                    child: const Center(
+                    child: Center(
                       child: TagChip(
-                        'Drop to select for preview',
+                        l10n.dropToSelect,
                         variant: TagChipVariant.dark,
                       ),
                     ),
@@ -189,13 +191,14 @@ class _MountedGarmentChip extends StatelessWidget {
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 105),
               child: Text(
-                '${garment.slotLabel}: ${garment.name}'.toUpperCase(),
+                '${garment.slotLabel(context.l10n)}: ${garment.name}'
+                    .toUpperCase(),
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.label.copyWith(fontSize: 8),
               ),
             ),
             IconButton(
-              tooltip: 'Remove ${garment.name} from preview',
+              tooltip: context.l10n.removeFromPreview(garment.name),
               visualDensity: VisualDensity.compact,
               constraints: const BoxConstraints.tightFor(width: 25, height: 25),
               padding: EdgeInsets.zero,
@@ -231,7 +234,7 @@ class _ZoomControl extends StatelessWidget {
       child: Column(
         children: [
           IconButton(
-            tooltip: 'Zoom in',
+            tooltip: context.l10n.zoomIn,
             visualDensity: VisualDensity.compact,
             onPressed: onZoomIn,
             icon: const Icon(Icons.add_rounded, size: 19),
@@ -241,7 +244,7 @@ class _ZoomControl extends StatelessWidget {
             style: AppTextStyles.label.copyWith(fontSize: 8),
           ),
           IconButton(
-            tooltip: 'Zoom out',
+            tooltip: context.l10n.zoomOut,
             visualDensity: VisualDensity.compact,
             onPressed: onZoomOut,
             icon: const Icon(Icons.remove_rounded, size: 19),
@@ -266,7 +269,7 @@ class _ViewportAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Tooltip(
-      message: '$label controls require Unity',
+      message: context.l10n.controlsRequireUnity(label),
       child: Material(
         color: AppColors.white,
         shape: const CircleBorder(),

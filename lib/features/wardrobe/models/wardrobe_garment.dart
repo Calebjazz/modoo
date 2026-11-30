@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
+
 enum WardrobeCategory { tops, bottoms, outerwear, shoes, accessories }
 
 extension WardrobeCategoryLabel on WardrobeCategory {
-  String get label => switch (this) {
-    WardrobeCategory.tops => 'Tops',
-    WardrobeCategory.bottoms => 'Bottoms',
-    WardrobeCategory.outerwear => 'Outerwear',
-    WardrobeCategory.shoes => 'Shoes',
-    WardrobeCategory.accessories => 'Accessories',
+  String label(AppLocalizations l10n) => switch (this) {
+    WardrobeCategory.tops => l10n.categoryTops,
+    WardrobeCategory.bottoms => l10n.categoryBottoms,
+    WardrobeCategory.outerwear => l10n.categoryOuterwear,
+    WardrobeCategory.shoes => l10n.categoryShoes,
+    WardrobeCategory.accessories => l10n.categoryAccessories,
   };
 }
 

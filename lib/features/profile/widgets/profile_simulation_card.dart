@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../home/models/home_models.dart';
@@ -66,7 +67,7 @@ class ProfileSimulationCard extends StatelessWidget {
         ),
         const SizedBox(height: 3),
         Text(
-          'PREVIEW  //  ${look.number.toString().padLeft(2, '0')}',
+          context.l10n.previewNumber(look.number.toString().padLeft(2, '0')),
           style: AppTextStyles.eyebrow.copyWith(fontSize: 9),
         ),
         const Spacer(),
@@ -77,7 +78,7 @@ class ProfileSimulationCard extends StatelessWidget {
             onPressed: onTestFit,
             icon: const Icon(Icons.view_in_ar_rounded, size: 13),
             label: Text(
-              'TEST FIT',
+              context.l10n.testFit,
               style: AppTextStyles.button.copyWith(
                 color: AppColors.white,
                 fontSize: 9,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../home/models/home_models.dart';
@@ -49,7 +50,7 @@ class ProfileAvatarCard extends StatelessWidget {
                       color: Color(0xFFB4B4B4),
                     ),
                     Text(
-                      '3D PREVIEW PENDING',
+                      context.l10n.previewPending3d,
                       style: AppTextStyles.eyebrow.copyWith(fontSize: 8),
                     ),
                   ],
@@ -62,8 +63,11 @@ class ProfileAvatarCard extends StatelessWidget {
         Text(avatar.code, style: AppTextStyles.label),
         const SizedBox(height: 2),
         Text(
-          '${avatar.heightCm} CM  //  ${avatar.type.toUpperCase()}  //  '
-          '${avatar.bodyShape.toUpperCase()}',
+          context.l10n.avatarSpecLine(
+            '${avatar.heightCm}',
+            context.l10n.avatarType(avatar.type).toUpperCase(),
+            context.l10n.bodyShape(avatar.bodyShape).toUpperCase(),
+          ),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: AppTextStyles.eyebrow.copyWith(fontSize: 9),
@@ -76,7 +80,7 @@ class ProfileAvatarCard extends StatelessWidget {
             onPressed: onOpenStudio,
             icon: const Icon(Icons.view_in_ar_rounded, size: 14),
             label: Text(
-              'IN STUDIO',
+              context.l10n.inStudio,
               style: AppTextStyles.button.copyWith(
                 color: AppColors.white,
                 fontSize: 9,

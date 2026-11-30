@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../shared/widgets/media_placeholder.dart';
@@ -30,6 +31,7 @@ class StudioPreviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
@@ -50,22 +52,22 @@ class StudioPreviewCard extends StatelessWidget {
                   MediaPlaceholder(
                     imagePath: imagePath,
                     icon: Icons.accessibility_new_rounded,
-                    caption: '3D preview · Unity pending',
+                    caption: l10n.studioPreviewCaption,
                   ),
-                  const Positioned(
+                  Positioned(
                     top: 12,
                     left: 12,
                     child: TagChip(
-                      'CAM: 360  ISO',
+                      l10n.camChip,
                       variant: TagChipVariant.white,
-                      leading: Icon(Icons.threesixty_rounded),
+                      leading: const Icon(Icons.threesixty_rounded),
                     ),
                   ),
                   Positioned(
                     top: 12,
                     right: 12,
                     child: TagChip(
-                      'PHYSICS: RIGID 60FPS',
+                      l10n.physicsChip,
                       variant: TagChipVariant.white,
                     ),
                   ),
@@ -76,7 +78,7 @@ class StudioPreviewCard extends StatelessWidget {
                     child: Align(
                       alignment: Alignment.centerLeft,
                       child: TagChip(
-                        'LOOK: ${lookName.toUpperCase()}',
+                        l10n.lookChip(lookName.toUpperCase()),
                         variant: TagChipVariant.dark,
                         leading: const StatusDot(),
                       ),
@@ -92,7 +94,7 @@ class StudioPreviewCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    'PIECES MOUNTED ($piecesMounted/$piecesTotal)',
+                    l10n.piecesMounted(piecesMounted, piecesTotal),
                     style: AppTextStyles.eyebrow,
                   ),
                 ),
@@ -104,7 +106,7 @@ class StudioPreviewCard extends StatelessWidget {
                     minimumSize: const Size(0, 36),
                   ),
                   child: Text(
-                    'QUICK DRESS',
+                    l10n.quickDress,
                     style: AppTextStyles.label.copyWith(
                       decoration: TextDecoration.underline,
                     ),
@@ -119,7 +121,7 @@ class StudioPreviewCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: PillButton(
-                    label: 'Start styling',
+                    label: l10n.startStyling,
                     trailingIcon: Icons.arrow_forward_rounded,
                     expand: true,
                     onPressed: onStartStyling,
@@ -127,7 +129,7 @@ class StudioPreviewCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 PillButton(
-                  label: 'Customize',
+                  label: l10n.customize,
                   icon: Icons.tune_rounded,
                   variant: PillButtonVariant.ghost,
                   onPressed: onCustomize,

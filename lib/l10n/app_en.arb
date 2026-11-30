@@ -1,0 +1,722 @@
+{
+  "@@locale": "en",
+  "settingsSection": "APP SETTINGS",
+  "languageTitle": "Language",
+  "languageSubtitle": "Applies to the whole app",
+  "languageSystem": "System default",
+  "languageEnglish": "English",
+  "languageSwahili": "Kiswahili",
+  "languageChinese": "中文",
+  "languageChanged": "Language updated",
+  "cancel": "CANCEL",
+  "close": "Close",
+  "delete": "DELETE",
+  "save": "SAVE",
+  "gotIt": "GOT IT",
+  "back": "Back",
+  "view": "VIEW",
+  "viewAllCount": "VIEW ALL ({count})",
+  "@viewAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moreOptions": "More options",
+  "navHome": "HOME",
+  "navWardrobe": "WARDROBE",
+  "navStudio": "STUDIO",
+  "navLooks": "LOOKS",
+  "navProfile": "PROFILE",
+  "validationEnterFullName": "Enter your full name",
+  "validationNameTooShort": "Name is too short",
+  "validationEnterEmail": "Enter your email address",
+  "validationInvalidEmail": "Enter a valid email address",
+  "validationEnterPassword": "Enter your password",
+  "validationCreatePassword": "Create a password",
+  "validationPasswordMinLength": "Use at least {count} characters",
+  "@validationPasswordMinLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "validationConfirmPassword": "Confirm your password",
+  "validationPasswordsMismatch": "Passwords do not match",
+  "authErrorEmailInUse": "An account with this email already exists on this device.",
+  "authErrorInvalidCredentials": "Incorrect email or password.",
+  "loginEyebrow": "Studio atelier",
+  "loginTitle": "Welcome back",
+  "loginSubtitle": "Sign in to continue styling your avatar.",
+  "emailHint": "Email address",
+  "passwordHint": "Password",
+  "signIn": "Sign in",
+  "noAccountPrompt": "Don't have an account?",
+  "createOne": "Create one",
+  "registerEyebrow": "New atelier",
+  "registerTitle": "Create account",
+  "registerSubtitle": "Set up your profile to save avatars and looks.",
+  "fullNameHint": "Full name",
+  "newPasswordHint": "Password (min. {count} characters)",
+  "@newPasswordHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "confirmPasswordHint": "Confirm password",
+  "createAccount": "Create account",
+  "accountLocalNote": "Your account is stored only on this device.",
+  "haveAccountPrompt": "Already have an account?",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "homeArchiveLine": "STUDIO ATELIER // ARCHIVE {year}",
+  "@homeArchiveLine": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWelcome": "WELCOME BACK,\n{name}",
+  "@homeWelcome": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeTagline": "Wear it your way. Realistic 3D garment cloth simulation ready.",
+  "homeModelLine": "MODEL: {code} // {type} // {shape} // {height}CM",
+  "@homeModelLine": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      },
+      "shape": {
+        "type": "String"
+      },
+      "height": {
+        "type": "String"
+      }
+    }
+  },
+  "homeQuickWardrobe": "Wardrobe",
+  "homeQuickItems": "{count} ITEMS",
+  "@homeQuickItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeQuickSavedLooks": "Saved Looks",
+  "homeQuickBuilds": "{count} BUILDS",
+  "@homeQuickBuilds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeQuickPoseLab": "Pose Lab",
+  "homeQuickActive": "{count} ACTIVE",
+  "@homeQuickActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "capsuleLabel": "CAPSULE {number} // DROP {drop}",
+  "@capsuleLabel": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "drop": {
+        "type": "String"
+      }
+    }
+  },
+  "capsulePieces": "{count} pieces",
+  "@capsulePieces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "capsuleOpen": "Open {title}",
+  "@capsuleOpen": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "capsulesEyebrow": "Digital runway",
+  "capsulesTitle": "Curated\ncapsules",
+  "capsulesSeason": "VIRTUAL\nSS{year}",
+  "@capsulesSeason": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "lookNumber": "Look #{number}",
+  "@lookNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "favourite": "Favourite",
+  "removeFavourite": "Remove favourite",
+  "reapplyInStudio": "Reapply in studio",
+  "recentLooksEyebrow": "Atelier archives",
+  "recentLooksTitle": "Recent looks",
+  "studioPreviewCaption": "3D preview · Unity pending",
+  "camChip": "CAM: 360  ISO",
+  "physicsChip": "PHYSICS: RIGID 60FPS",
+  "lookChip": "LOOK: {name}",
+  "@lookChip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "piecesMounted": "PIECES MOUNTED ({mounted}/{total})",
+  "@piecesMounted": {
+    "placeholders": {
+      "mounted": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quickDress": "QUICK DRESS",
+  "startStyling": "Start styling",
+  "customize": "Customize",
+  "systemStatus": "SYSTEM STATUS",
+  "clothSolver": "Cloth solver",
+  "raytracingHud": "Raytracing HUD",
+  "pathtracedGi": "Pathtraced GI",
+  "outfitMountedOn": "{name} mounted on {avatar}.",
+  "@outfitMountedOn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "avatar": {
+        "type": "String"
+      }
+    }
+  },
+  "curatedReadOnly": "Curated looks are read-only. Save Outfit creates your copy.",
+  "renameOutfit": "Rename outfit",
+  "renameAction": "RENAME",
+  "renamedTo": "Renamed to {name}.",
+  "@renamedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitCopyName": "{name} Copy",
+  "@outfitCopyName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addedToLooks": "{name} added to your looks.",
+  "@addedToLooks": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "outfitDeleted": "{name} deleted.",
+  "@outfitDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotUpdateOutfit": "Could not update outfit: {error}",
+  "@couldNotUpdateOutfit": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "curatedBadge": "CURATED",
+  "myLooks": "MY LOOKS",
+  "allAvatarsCaption": "ALL AVATARS",
+  "savedLooksLoadError": "Saved looks could not be loaded.",
+  "noSavedLooks": "No saved looks yet. Dress your avatar in Studio and tap Save Outfit.",
+  "noSavedLooksFor": "No saved looks for {avatar}.",
+  "@noSavedLooksFor": {
+    "placeholders": {
+      "avatar": {
+        "type": "String"
+      }
+    }
+  },
+  "curatedLooks": "CURATED LOOKS",
+  "archiveYear": "ARCHIVE {year}",
+  "@archiveYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "noCuratedLooksFor": "No curated looks for {avatar}.",
+  "@noCuratedLooksFor": {
+    "placeholders": {
+      "avatar": {
+        "type": "String"
+      }
+    }
+  },
+  "createNewEnsemble": "Create new ensemble",
+  "savedLooksCount": "SAVED LOOKS ({count})",
+  "@savedLooksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "outfitCreatorSuite": "OUTFIT CREATOR\nSUITE",
+  "filterLooksByAvatar": "Filter looks by avatar",
+  "allAvatars": "All avatars",
+  "auraFemale": "Aura (female)",
+  "kaiMale": "Kai (male)",
+  "saveOutfit": "Save outfit",
+  "outfitNameLabel": "Outfit name",
+  "enterAName": "Enter a name",
+  "saveAsNew": "SAVE AS NEW",
+  "update": "UPDATE",
+  "deleteOutfit": "Delete outfit",
+  "deleteOutfitConfirm": "Delete \"{name}\" from your saved looks?",
+  "@deleteOutfitConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "renameOption": "Rename",
+  "saveCopyToMyLooks": "Save copy to my looks",
+  "duplicate": "Duplicate",
+  "deleteOption": "Delete",
+  "lookPill": "LOOK {number} // {name}",
+  "@lookPill": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "itemsTagged": "{count, plural, =1{1 ITEM TAGGED} other{{count} ITEMS TAGGED}}",
+  "@itemsTagged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editInStudio": "Edit in studio",
+  "studioView": "Studio View",
+  "dressAvatar": "Dress Avatar",
+  "noGarmentsMounted": "No garments mounted",
+  "memberFallbackName": "MODOO MEMBER",
+  "my3dModels": "MY 3D MODELS",
+  "activeAvatar": "ACTIVE: {code}",
+  "@activeAvatar": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudSyncUnavailable": "Cloud sync is not available in this local-only Flutter app.",
+  "exportUnavailable": "4K export needs rendered lookbook assets, which are not available in this Flutter profile preview.",
+  "securityUnavailable": "WebGL browser permissions do not apply to this native Flutter app. No browser permissions are requested.",
+  "editIdentityTitle": "Edit identity",
+  "enterYourName": "Enter your name",
+  "saveIdentity": "SAVE IDENTITY",
+  "couldNotUpdateIdentity": "Could not update identity: {error}",
+  "@couldNotUpdateIdentity": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "memberNumberShort": "Member #{number}",
+  "@memberNumberShort": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "profileCopied": "Profile details copied",
+  "atelierMember": "ATELIER MEMBER",
+  "localMember": "LOCAL MEMBER  //  {number}",
+  "@localMember": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "notAvailableYet": "Not available yet",
+  "syncWardrobe": "Sync Wardrobe with Cloud",
+  "offline": "OFFLINE",
+  "exportLookbook": "Export 3D Lookbook (4K)",
+  "securityPermissions": "Security & WebGL Permissions",
+  "atelierBadge": "ATELIER",
+  "previewPending3d": "3D PREVIEW PENDING",
+  "avatarSpecLine": "{height} CM  //  {type}  //  {shape}",
+  "@avatarSpecLine": {
+    "placeholders": {
+      "height": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      },
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
+  "inStudio": "IN STUDIO",
+  "fidelityMed": "MED",
+  "fidelityHigh": "HIGH",
+  "fidelityUltra": "ULTRA",
+  "signOutOfAtelier": "SIGN OUT OF ATELIER",
+  "localAtelierMember": "LOCAL ATELIER MEMBER  //  #{id}",
+  "@localAtelierMember": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "profileTagline": "Your studio, wardrobe and saved looks in one place.",
+  "editIdentity": "EDIT IDENTITY",
+  "copyProfileDetails": "Copy profile details",
+  "viewMemberCard": "View atelier member card",
+  "recent3dSimulations": "RECENT 3D SIMULATIONS",
+  "enginePreferences": "3D ENGINE PREFERENCES",
+  "clothSimulation": "Cloth Simulation",
+  "clothSimulationSubtitle": "Real-time Raytraced Physics",
+  "turntableOrbit": "Turntable Orbit",
+  "turntableOrbitSubtitle": "Auto-spin in Studio View",
+  "viewportFidelity": "Viewport Fidelity",
+  "viewportFidelitySubtitle": "Dynamic Resolution Cap",
+  "lightingEnvironment": "Lighting Environment",
+  "lightingEnvironmentSubtitle": "Virtual HDR Key & Rim",
+  "lightingMonoContrast": "MONO-CONTRAST",
+  "lightingSoftStudio": "SOFT STUDIO",
+  "lightingHighKey": "HIGH KEY",
+  "previewControlsNote": "Flutter preview controls only · saved in this session.",
+  "previewNumber": "PREVIEW  //  {number}",
+  "@previewNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "testFit": "TEST FIT",
+  "statSavedLooks": "SAVED LOOKS",
+  "statGarments": "GARMENTS",
+  "stat3dAvatars": "3D AVATARS",
+  "studioFeatureUnavailable": "{feature} requires the Unity preview, which is offline.",
+  "@studioFeatureUnavailable": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "mountBeforeSaving": "Mount at least one garment before saving.",
+  "savedToLooks": "Saved \"{name}\" to Looks.",
+  "@savedToLooks": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotSaveOutfit": "Could not save outfit: {error}",
+  "@couldNotSaveOutfit": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarFem": "FEM [AURA]",
+  "avatarMasc": "MASC [KAI]",
+  "viewFront": "FRONT",
+  "viewSide": "SIDE",
+  "viewBack": "BACK",
+  "propStandard": "PROP: S-02 STD",
+  "editingOutfit": "EDITING: {name}",
+  "@editingOutfit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "freeOrbit": "FREE ORBIT",
+  "localPreviewNote": "LOCAL PREVIEW · GARMENTS ARE NOT RENDERED IN 3D YET",
+  "resetLook": "RESET LOOK",
+  "capturePreview": "Capture preview",
+  "featurePreviewCapture": "Preview capture",
+  "featureStudioLighting": "Studio lighting",
+  "featurePoseControls": "Pose controls",
+  "featureMeshControls": "Mesh controls",
+  "categoryTops": "Tops",
+  "categoryBottoms": "Bottoms",
+  "categoryOuterwear": "Outerwear",
+  "categoryShoes": "Shoes",
+  "categoryAccessories": "Accessories",
+  "categoryAll": "All",
+  "tapToFit": "TAP TO FIT · DRAG ONTO PREVIEW",
+  "samplePicks": "SAMPLE PICKS",
+  "worn": "Worn",
+  "previewOnly": "Preview only",
+  "removeGarment": "Remove {name}",
+  "@removeGarment": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "viewportKey": "Key",
+  "viewportPose": "Pose",
+  "viewportMesh": "Mesh",
+  "previewOnlyUnityOffline": "Preview only · Unity offline",
+  "dropToSelect": "Drop to select for preview",
+  "slotTop": "Top",
+  "slotBottom": "Btm",
+  "slotOuter": "Outer",
+  "removeFromPreview": "Remove {name} from preview",
+  "@removeFromPreview": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "controlsRequireUnity": "{label} controls require Unity",
+  "@controlsRequireUnity": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "filterArchive": "FILTER ARCHIVE",
+  "material": "MATERIAL",
+  "clear": "CLEAR",
+  "applyFilters": "Apply filters",
+  "selectPiecesToStart": "Select one or more pieces to start a look.",
+  "lookAssemblyUnavailable": "3D look assembly requires Unity and garment assets, which are not connected.",
+  "addPieceUnavailable": "Add a piece after its licensed 3D garment asset is available.",
+  "totalPieces": "Total pieces",
+  "categories": "Categories",
+  "customLooks": "Custom looks",
+  "noPiecesMatch": "NO PIECES MATCH YOUR SEARCH",
+  "fittingUnavailable": "3D fitting is unavailable until Unity garment assets are connected.",
+  "assetNotInstalled": "3D garment asset not installed",
+  "archiveSystem": "ARCHIVE SYSTEM // SAMPLE CATALOG",
+  "digitalWardrobe": "DIGITAL\nWARDROBE",
+  "searchGarmentsHint": "Search garments by cut, material",
+  "filters": "FILTERS",
+  "filtersCount": "FILTERS ({count})",
+  "@filtersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "preview3dPending": "3D preview pending",
+  "inLook": "IN LOOK",
+  "removeFromLook": "Remove {name} from look",
+  "@removeFromLook": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addToLook": "Add {name} to look",
+  "@addToLook": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "materialLabel": "MATERIAL: {material}",
+  "@materialLabel": {
+    "placeholders": {
+      "material": {
+        "type": "String"
+      }
+    }
+  },
+  "wear": "Wear",
+  "moreOptionsFor": "More options for {name}",
+  "@moreOptionsFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "details": "Details",
+  "selectForLook": "Select for look",
+  "selectPiecesToBegin": "SELECT PIECES TO BEGIN",
+  "piecesSelected": "{count, plural, =1{1 PIECE SELECTED} other{{count} PIECES SELECTED}}",
+  "@piecesSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "create3dLook": "CREATE 3D LOOK",
+  "creator": "CREATOR",
+  "frameFull": "Full",
+  "frameUpper": "Upper",
+  "frameHead": "Head",
+  "avatarTypeMale": "Male",
+  "avatarTypeFemale": "Female",
+  "avatarTypeNova": "Nova",
+  "tonePorcelain": "Porcelain",
+  "toneIvory": "Ivory",
+  "toneNeutralAsh": "Neutral ash",
+  "toneStone": "Stone",
+  "toneUmber": "Umber",
+  "toneEspresso": "Espresso",
+  "toneOnyx": "Onyx",
+  "bodyStandard": "Standard",
+  "bodyAthletic": "Athletic",
+  "bodyCurved": "Curved",
+  "customizeTitle": "CUSTOMIZE",
+  "subdivisionUnavailable": "Subdivision geometry requires the Unity avatar integration.",
+  "applyToStudioViewport": "Apply to studio viewport",
+  "avatarApplyUnavailable": "Avatar changes cannot be applied until Unity is connected.",
+  "resetToDefault": "Reset to atelier default",
+  "sectionModel": "Model & Gender",
+  "sectionBodyShape": "Body Shape",
+  "sectionProportion": "Proportion",
+  "baseRig": "Base anatomical rig",
+  "activeProfile": "Active: {label}",
+  "@activeProfile": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "tonePalette": "Greyscale tone palette",
+  "toneDetail": "Tone #{number} ({name})",
+  "@toneDetail": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "subdivisionGeometry": "SUBDIVISION GEOMETRY",
+  "lodPending": "LOD DETAILS PENDING UNITY INTEGRATION",
+  "bodyConfiguration": "Body configuration",
+  "localSelection": "Local selection",
+  "bodyShapeNote": "Body shape changes will apply after the avatar system is connected.",
+  "dimHeight": "Height",
+  "dimChest": "Chest",
+  "dimWaist": "Waist",
+  "proportionsNote": "Proportions are preview controls only; Unity is not connected.",
+  "cmValue": "{value} CM",
+  "@cmValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "viewportLocalPreview": "VIEWPORT: LOCAL PREVIEW",
+  "dimensionsRig": "DIMENSIONS // ATELIER RIG",
+  "dimensionsLine": "H: {h}CM • C: {c}CM • W: {w}CM",
+  "@dimensionsLine": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      },
+      "c": {
+        "type": "String"
+      },
+      "w": {
+        "type": "String"
+      }
+    }
+  },
+  "unityNotConnected": "UNITY VIEWPORT NOT CONNECTED · {code}",
+  "@unityNotConnected": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "yawPosition": "POS: {degrees}° Y-AXIS",
+  "@yawPosition": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "rotateLeft": "Rotate left",
+  "recenterAvatar": "Recenter avatar",
+  "rotateRight": "Rotate right"
+}

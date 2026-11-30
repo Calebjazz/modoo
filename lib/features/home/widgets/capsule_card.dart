@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../shared/widgets/media_placeholder.dart';
@@ -17,6 +18,7 @@ class CapsuleCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
@@ -47,7 +49,10 @@ class CapsuleCard extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          'CAPSULE ${_two(capsule.number)} // DROP ${_two(capsule.drop)}',
+                          l10n.capsuleLabel(
+                            _two(capsule.number),
+                            _two(capsule.drop),
+                          ),
                           style: AppTextStyles.eyebrow.copyWith(
                             color: AppColors.white,
                           ),
@@ -64,7 +69,7 @@ class CapsuleCard extends StatelessWidget {
                     right: 14,
                     bottom: 16,
                     child: TagChip(
-                      '${capsule.pieceCount} pieces',
+                      l10n.capsulePieces(capsule.pieceCount),
                       variant: TagChipVariant.white,
                     ),
                   ),
@@ -95,7 +100,7 @@ class CapsuleCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 CircleIconButton(
                   icon: Icons.arrow_forward_rounded,
-                  tooltip: 'Open ${capsule.title}',
+                  tooltip: l10n.capsuleOpen(capsule.title),
                   onPressed: onOpen,
                 ),
               ],

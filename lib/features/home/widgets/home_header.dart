@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../models/home_models.dart';
@@ -12,6 +13,7 @@ class HomeHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -19,7 +21,7 @@ class HomeHeader extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                'STUDIO ATELIER // ARCHIVE ${DateTime.now().year}',
+                l10n.homeArchiveLine('${DateTime.now().year}'),
                 style: AppTextStyles.eyebrow,
               ),
             ),
@@ -27,14 +29,11 @@ class HomeHeader extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Text(
-          'WELCOME BACK,\n${userName.toUpperCase()}',
+          l10n.homeWelcome(userName.toUpperCase()),
           style: AppTextStyles.display,
         ),
         const SizedBox(height: 10),
-        const Text(
-          'Wear it your way. Realistic 3D garment cloth simulation ready.',
-          style: AppTextStyles.lead,
-        ),
+        Text(l10n.homeTagline, style: AppTextStyles.lead),
         const SizedBox(height: 16),
         _AvatarLine(avatar: avatar),
       ],
@@ -61,8 +60,13 @@ class _AvatarLine extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              'MODEL: ${avatar.code} // ${avatar.type} // '
-                      '${avatar.bodyShape} // ${avatar.heightCm}CM'
+              context.l10n
+                  .homeModelLine(
+                    avatar.code,
+                    context.l10n.avatarType(avatar.type),
+                    context.l10n.bodyShape(avatar.bodyShape),
+                    '${avatar.heightCm}',
+                  )
                   .toUpperCase(),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

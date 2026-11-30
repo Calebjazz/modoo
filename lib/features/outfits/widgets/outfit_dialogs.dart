@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../models/outfit.dart';
@@ -15,10 +16,11 @@ abstract final class OutfitDialogs {
   static Future<OutfitSaveRequest?> save(
     BuildContext context, {
     required String initialName,
-    String title = 'Save outfit',
-    String confirmLabel = 'SAVE',
+    String? title,
+    String? confirmLabel,
     bool canUpdate = false,
   }) {
+    final l10n = context.l10n;
     final formKey = GlobalKey<FormState>();
     var enteredName = initialName;
 
@@ -34,7 +36,7 @@ abstract final class OutfitDialogs {
     return showDialog<OutfitSaveRequest>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(title),
+        title: Text(title ?? l10n.saveOutfit),
         content: Form(
           key: formKey,
           child: TextFormField(
@@ -43,25 +45,25 @@ abstract final class OutfitDialogs {
             autofocus: true,
             maxLength: 40,
             textCapitalization: TextCapitalization.words,
-            decoration: const InputDecoration(labelText: 'Outfit name'),
+            decoration: InputDecoration(labelText: l10n.outfitNameLabel),
             validator: (value) =>
-                value == null || value.trim().isEmpty ? 'Enter a name' : null,
+                value == null || value.trim().isEmpty ? l10n.enterAName : null,
             onFieldSubmitted: (_) => submit(dialogContext, asNew: !canUpdate),
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('CANCEL'),
+            child: Text(l10n.cancel),
           ),
           if (canUpdate)
             TextButton(
               onPressed: () => submit(dialogContext, asNew: true),
-              child: const Text('SAVE AS NEW'),
+              child: Text(l10n.saveAsNew),
             ),
           FilledButton(
             onPressed: () => submit(dialogContext, asNew: !canUpdate),
-            child: Text(canUpdate ? 'UPDATE' : confirmLabel),
+            child: Text(canUpdate ? l10n.update : (confirmLabel ?? l10n.save)),
           ),
         ],
       ),
@@ -69,19 +71,20 @@ abstract final class OutfitDialogs {
   }
 
   static Future<bool> confirmDelete(BuildContext context, Outfit outfit) async {
+    final l10n = context.l10n;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete outfit'),
-        content: Text('Delete "${outfit.name}" from your saved looks?'),
+        title: Text(l10n.deleteOutfit),
+        content: Text(l10n.deleteOutfitConfirm(outfit.name)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('CANCEL'),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('DELETE'),
+            child: Text(l10n.delete),
           ),
         ],
       ),
@@ -109,20 +112,22 @@ abstract final class OutfitDialogs {
                 _option(
                   context,
                   Icons.edit_outlined,
-                  'Rename',
+                  context.l10n.renameOption,
                   OutfitAction.rename,
                 ),
               _option(
                 context,
                 Icons.copy_rounded,
-                outfit.isCurated ? 'Save copy to my looks' : 'Duplicate',
+                outfit.isCurated
+                    ? context.l10n.saveCopyToMyLooks
+                    : context.l10n.duplicate,
                 OutfitAction.duplicate,
               ),
               if (!outfit.isCurated)
                 _option(
                   context,
                   Icons.delete_outline_rounded,
-                  'Delete',
+                  context.l10n.deleteOption,
                   OutfitAction.delete,
                 ),
               const SizedBox(height: 8),

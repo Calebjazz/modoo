@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../shared/widgets/media_placeholder.dart';
@@ -25,6 +26,7 @@ class LookCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Container(
       width: width,
       clipBehavior: Clip.antiAlias,
@@ -49,7 +51,7 @@ class LookCard extends StatelessWidget {
                   top: 10,
                   left: 10,
                   child: TagChip(
-                    'Look #${look.number.toString().padLeft(2, '0')}',
+                    l10n.lookNumber(look.number.toString().padLeft(2, '0')),
                     variant: TagChipVariant.dark,
                   ),
                 ),
@@ -65,7 +67,7 @@ class LookCard extends StatelessWidget {
                     icon: isFavorite
                         ? Icons.favorite_rounded
                         : Icons.favorite_border_rounded,
-                    tooltip: isFavorite ? 'Remove favourite' : 'Favourite',
+                    tooltip: isFavorite ? l10n.removeFavourite : l10n.favourite,
                     dark: false,
                     size: 34,
                     onPressed: onFavoriteToggle,
@@ -97,7 +99,7 @@ class LookCard extends StatelessWidget {
                   const Spacer(),
                   const SizedBox(height: 14),
                   PillButton(
-                    label: 'Reapply in studio',
+                    label: l10n.reapplyInStudio,
                     icon: Icons.view_in_ar_outlined,
                     variant: PillButtonVariant.tonal,
                     expand: true,

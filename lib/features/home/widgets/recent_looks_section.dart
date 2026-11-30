@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../shared/widgets/section_header.dart';
 import '../models/home_models.dart';
@@ -28,14 +29,15 @@ class RecentLooksSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
           padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
           child: SectionHeader(
-            eyebrow: 'Atelier archives',
-            title: 'Recent looks',
+            eyebrow: l10n.recentLooksEyebrow,
+            title: l10n.recentLooksTitle,
             trailing: TextButton(
               onPressed: onViewAll,
               style: TextButton.styleFrom(
@@ -43,7 +45,7 @@ class RecentLooksSection extends StatelessWidget {
                 minimumSize: const Size(0, 32),
               ),
               child: Text(
-                'VIEW ALL ($totalCount)',
+                l10n.viewAllCount(totalCount),
                 style: AppTextStyles.label.copyWith(
                   decoration: TextDecoration.underline,
                 ),

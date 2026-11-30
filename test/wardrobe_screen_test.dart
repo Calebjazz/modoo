@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:modoo/l10n/app_localizations.dart';
 import 'package:modoo/features/wardrobe/screens/wardrobe_screen.dart';
 
 void _phoneSize(WidgetTester tester) {
@@ -14,7 +15,11 @@ void main() {
   ) async {
     _phoneSize(tester);
     await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: WardrobeScreen())),
+      const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(body: WardrobeScreen()),
+      ),
     );
 
     expect(find.text('DIGITAL\nWARDROBE'), findsOneWidget);
@@ -37,7 +42,11 @@ void main() {
   ) async {
     _phoneSize(tester);
     await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: WardrobeScreen())),
+      const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(body: WardrobeScreen()),
+      ),
     );
 
     await tester.tap(find.text('FILTERS'));

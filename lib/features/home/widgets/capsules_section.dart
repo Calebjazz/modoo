@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../shared/widgets/section_header.dart';
 import '../models/home_models.dart';
@@ -17,16 +18,17 @@ class CapsulesSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionHeader(
-          eyebrow: 'Digital runway',
-          title: 'Curated\ncapsules',
+          eyebrow: l10n.capsulesEyebrow,
+          title: l10n.capsulesTitle,
           trailing: Padding(
             padding: const EdgeInsets.only(bottom: 4),
             child: Text(
-              'VIRTUAL\nSS${(DateTime.now().year + 1) % 100}',
+              l10n.capsulesSeason('${(DateTime.now().year + 1) % 100}'),
               textAlign: TextAlign.right,
               style: AppTextStyles.eyebrow,
             ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/navigation/navigation_controller.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../auth/controllers/auth_controller.dart';
@@ -11,6 +12,7 @@ import '../widgets/profile_actions.dart';
 import '../widgets/profile_avatar_card.dart';
 import '../widgets/profile_footer.dart';
 import '../widgets/profile_hero.dart';
+import '../widgets/profile_language_setting.dart';
 import '../widgets/profile_lookbook_section.dart';
 import '../widgets/profile_preferences.dart';
 import '../widgets/profile_section_header.dart';
@@ -21,10 +23,11 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final user = context.watch<AuthController>().user;
     final home = context.watch<HomeController>();
     final navigation = context.read<NavigationController>();
-    final name = user?.fullName ?? 'MODOO MEMBER';
+    final name = user?.fullName ?? l10n.memberFallbackName;
     final email = user?.email ?? '';
 
     return SafeArea(
@@ -58,9 +61,9 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(height: 24),
             ProfileSectionHeader(
               icon: Icons.accessibility_new_rounded,
-              title: 'MY 3D MODELS',
+              title: l10n.my3dModels,
               trailing: Text(
-                'ACTIVE: ${home.activeAvatar.code}',
+                l10n.activeAvatar(home.activeAvatar.code),
                 style: const TextStyle(fontSize: 10, color: AppColors.grey),
               ),
             ),
@@ -77,22 +80,22 @@ class ProfileScreen extends StatelessWidget {
               onTestFit: () => navigation.goTo(AppTab.studio),
             ),
             const SizedBox(height: 28),
+            const ProfileLanguageSetting(),
+            const SizedBox(height: 28),
             const ProfilePreferences(),
             const SizedBox(height: 24),
             ProfileActions(
               onSync: () => ProfileAccountDialogs.unavailable(
                 context,
-                'Cloud sync is not available in this local-only Flutter app.',
+                l10n.cloudSyncUnavailable,
               ),
               onExport: () => ProfileAccountDialogs.unavailable(
                 context,
-                '4K export needs rendered lookbook assets, which are not '
-                'available in this Flutter profile preview.',
+                l10n.exportUnavailable,
               ),
               onSecurity: () => ProfileAccountDialogs.unavailable(
                 context,
-                'WebGL browser permissions do not apply to this native Flutter '
-                'app. No browser permissions are requested.',
+                l10n.securityUnavailable,
               ),
             ),
             const SizedBox(height: 28),

@@ -4,6 +4,7 @@ import 'package:modoo/features/auth/models/app_user.dart';
 import 'package:modoo/main.dart';
 
 import 'fake_auth_repository.dart';
+import 'fake_locale_repository.dart';
 import 'fake_outfit_repository.dart';
 
 final _elena = AppUser(
@@ -28,6 +29,7 @@ void main() {
       ModooApp(
         authRepository: FakeAuthRepository(),
         outfitRepository: FakeOutfitRepository(),
+        localeRepository: FakeLocaleRepository(),
       ),
     );
     await tester.pumpAndSettle();
@@ -56,7 +58,11 @@ void main() {
     final repo = FakeAuthRepository(signedIn: _elena);
     await repo.signOut();
     await tester.pumpWidget(
-      ModooApp(authRepository: repo, outfitRepository: FakeOutfitRepository()),
+      ModooApp(
+        authRepository: repo,
+        outfitRepository: FakeOutfitRepository(),
+        localeRepository: FakeLocaleRepository(),
+      ),
     );
     await tester.pumpAndSettle();
 
@@ -83,6 +89,7 @@ void main() {
       ModooApp(
         authRepository: FakeAuthRepository(signedIn: _elena),
         outfitRepository: FakeOutfitRepository(),
+        localeRepository: FakeLocaleRepository(),
       ),
     );
     await tester.pumpAndSettle();
@@ -111,6 +118,7 @@ void main() {
       ModooApp(
         authRepository: FakeAuthRepository(signedIn: _elena),
         outfitRepository: FakeOutfitRepository(),
+        localeRepository: FakeLocaleRepository(),
       ),
     );
     await tester.pumpAndSettle();
@@ -130,6 +138,7 @@ void main() {
       ModooApp(
         authRepository: FakeAuthRepository(signedIn: _elena),
         outfitRepository: FakeOutfitRepository(),
+        localeRepository: FakeLocaleRepository(),
       ),
     );
     await tester.pumpAndSettle();

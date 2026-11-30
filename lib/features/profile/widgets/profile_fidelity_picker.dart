@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 
@@ -14,6 +15,13 @@ class ProfileFidelityPicker extends StatelessWidget {
   final ValueChanged<String> onChanged;
 
   static const _options = ['MED', 'HIGH', 'ULTRA'];
+
+  static String _label(AppLocalizations l10n, String option) =>
+      switch (option) {
+        'MED' => l10n.fidelityMed,
+        'HIGH' => l10n.fidelityHigh,
+        _ => l10n.fidelityUltra,
+      };
 
   @override
   Widget build(BuildContext context) => Container(
@@ -36,7 +44,7 @@ class ProfileFidelityPicker extends StatelessWidget {
               borderRadius: BorderRadius.circular(18),
             ),
             child: Text(
-              option,
+              _label(context.l10n, option),
               style: AppTextStyles.eyebrow.copyWith(
                 color: selected ? AppColors.white : AppColors.grey,
                 fontSize: 9,

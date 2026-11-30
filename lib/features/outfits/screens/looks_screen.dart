@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/navigation/navigation_controller.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
@@ -20,21 +22,6 @@ class LooksScreen extends StatefulWidget {
 }
 
 class _LooksScreenState extends State<LooksScreen> {
-  static const _months = [
-    'JAN',
-    'FEB',
-    'MAR',
-    'APR',
-    'MAY',
-    'JUN',
-    'JUL',
-    'AUG',
-    'SEP',
-    'OCT',
-    'NOV',
-    'DEC',
-  ];
-
   /// `null` shows every avatar.
   String? _avatarFilter;
 
@@ -60,8 +47,8 @@ class _LooksScreenState extends State<LooksScreen> {
     final studio = context.read<StudioController>();
     studio.applyOutfit(outfit, useOutfitAvatar: false);
     _message(
-      '${outfit.name} mounted on ${studio.avatarId}.',
-      action: SnackBarAction(label: 'VIEW', onPressed: _openStudio),
+      context.l10n.outfitMountedOn(outfit.name, studio.avatarId),
+      action: SnackBarAction(label: context.l10n.view, onPressed: _openStudio),
     );
   }
 
@@ -74,7 +61,7 @@ class _LooksScreenState extends State<LooksScreen> {
     context.read<StudioController>().applyOutfit(outfit, edit: true);
     _openStudio();
     if (outfit.isCurated) {
-      _message('Curated looks are read-only. Save Outfit creates your copy.');
+      _message(context.l10n.curatedReadOnly);
     }
   }
 
@@ -84,6 +71,7 @@ class _LooksScreenState extends State<LooksScreen> {
   }
 
   Future<void> _more(Outfit outfit) async {
+    final l10n = context.l10n;
     final outfits = context.read<OutfitsController>();
     final studio = context.read<StudioController>();
     final action = await OutfitDialogs.options(context, outfit);
@@ -94,38 +82,42 @@ class _LooksScreenState extends State<LooksScreen> {
           final request = await OutfitDialogs.save(
             context,
             initialName: outfit.name,
-            title: 'Rename outfit',
-            confirmLabel: 'RENAME',
+            title: l10n.renameOutfit,
+            confirmLabel: l10n.renameAction,
           );
           if (request == null) return;
           await outfits.rename(outfit, request.name);
-          _message('Renamed to ${request.name}.');
+          _message(l10n.renamedTo(request.name));
         case OutfitAction.duplicate:
           final copy = await outfits.create(
-            name: outfit.isCurated ? outfit.name : '${outfit.name} Copy',
+            name: outfit.isCurated
+                ? outfit.name
+                : l10n.outfitCopyName(outfit.name),
             avatarId: outfit.avatarId,
             garmentIds: outfit.garmentIds,
           );
-          _message('${copy.name} added to your looks.');
+          _message(l10n.addedToLooks(copy.name));
         case OutfitAction.delete:
           if (!await OutfitDialogs.confirmDelete(context, outfit)) return;
           await outfits.delete(outfit);
           studio.forgetOutfit(outfit.id!);
-          _message('${outfit.name} deleted.');
+          _message(l10n.outfitDeleted(outfit.name));
       }
     } catch (error) {
-      if (mounted) _message('Could not update outfit: $error');
+      if (mounted) _message(l10n.couldNotUpdateOutfit('$error'));
     }
   }
 
   String _dateBadge(Outfit outfit) {
     final date = outfit.updatedAt;
-    if (date == null) return 'CURATED';
-    return '${_months[date.month - 1]} ${date.day.toString().padLeft(2, '0')}';
+    if (date == null) return context.l10n.curatedBadge;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    return DateFormat('MMM dd', locale).format(date).toUpperCase();
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final outfitsController = context.watch<OutfitsController>();
     final saved = outfitsController.outfits.where(_matches).toList();
     final curated = CuratedLooks.looks.where(_matches).toList();
@@ -154,8 +146,8 @@ class _LooksScreenState extends State<LooksScreen> {
           ),
           const SizedBox(height: 16),
           _SectionTitle(
-            title: 'MY LOOKS',
-            caption: _avatarFilter ?? 'ALL AVATARS',
+            title: l10n.myLooks,
+            caption: _avatarFilter ?? l10n.allAvatarsCaption,
             trailing: _FilterButton(
               value: _avatarFilter,
               onChanged: (value) => setState(() => _avatarFilter = value),
@@ -168,27 +160,29 @@ class _LooksScreenState extends State<LooksScreen> {
               child: Center(child: CircularProgressIndicator(strokeWidth: 1.6)),
             )
           else if (outfitsController.error != null)
-            const _EmptyNote(text: 'Saved looks could not be loaded.')
+            _EmptyNote(text: l10n.savedLooksLoadError)
           else if (saved.isEmpty)
             _EmptyNote(
               text: outfitsController.savedCount == 0
-                  ? 'No saved looks yet. Dress your avatar in Studio and '
-                        'tap Save Outfit.'
-                  : 'No saved looks for $_avatarFilter.',
+                  ? l10n.noSavedLooks
+                  : l10n.noSavedLooksFor('$_avatarFilter'),
             )
           else
             for (var i = 0; i < saved.length; i++) card(saved[i], i),
           const SizedBox(height: 14),
-          const _SectionTitle(title: 'CURATED LOOKS', caption: 'ARCHIVE 2025'),
+          _SectionTitle(
+            title: l10n.curatedLooks,
+            caption: l10n.archiveYear('2025'),
+          ),
           const SizedBox(height: 10),
           if (curated.isEmpty)
-            _EmptyNote(text: 'No curated looks for $_avatarFilter.')
+            _EmptyNote(text: l10n.noCuratedLooksFor('$_avatarFilter'))
           else
             for (var i = 0; i < curated.length; i++) card(curated[i], i),
           const SizedBox(height: 6),
           Center(
             child: PillButton(
-              label: 'Create new ensemble',
+              label: l10n.createNewEnsemble,
               icon: Icons.add,
               variant: PillButtonVariant.tonal,
               onPressed: _createEnsemble,
@@ -224,7 +218,7 @@ class _ModeSwitch extends StatelessWidget {
             ),
             alignment: Alignment.center,
             child: Text(
-              'SAVED LOOKS ($savedCount)',
+              context.l10n.savedLooksCount(savedCount),
               style: AppTextStyles.label.copyWith(color: AppColors.white),
             ),
           ),
@@ -235,7 +229,7 @@ class _ModeSwitch extends StatelessWidget {
             borderRadius: BorderRadius.circular(21),
             child: Center(
               child: Text(
-                'OUTFIT CREATOR\nSUITE',
+                context.l10n.outfitCreatorSuite,
                 textAlign: TextAlign.center,
                 style: AppTextStyles.label.copyWith(
                   color: AppColors.grey,
@@ -293,13 +287,13 @@ class _FilterButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => PopupMenuButton<String>(
-    tooltip: 'Filter looks by avatar',
+    tooltip: context.l10n.filterLooksByAvatar,
     initialValue: value ?? _all,
     onSelected: (selected) => onChanged(selected == _all ? null : selected),
-    itemBuilder: (_) => const [
-      PopupMenuItem(value: _all, child: Text('All avatars')),
-      PopupMenuItem(value: 'AURA', child: Text('Aura (female)')),
-      PopupMenuItem(value: 'KAI', child: Text('Kai (male)')),
+    itemBuilder: (_) => [
+      PopupMenuItem(value: _all, child: Text(context.l10n.allAvatars)),
+      PopupMenuItem(value: 'AURA', child: Text(context.l10n.auraFemale)),
+      PopupMenuItem(value: 'KAI', child: Text(context.l10n.kaiMale)),
     ],
     child: Container(
       width: 38,

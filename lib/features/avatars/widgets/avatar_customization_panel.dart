@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../models/avatar_customization.dart';
@@ -103,10 +104,10 @@ class _SectionButton extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  String get label => switch (section) {
-    AvatarCustomizationSection.model => 'Model & Gender',
-    AvatarCustomizationSection.bodyShape => 'Body Shape',
-    AvatarCustomizationSection.proportions => 'Proportion',
+  String label(AppLocalizations l10n) => switch (section) {
+    AvatarCustomizationSection.model => l10n.sectionModel,
+    AvatarCustomizationSection.bodyShape => l10n.sectionBodyShape,
+    AvatarCustomizationSection.proportions => l10n.sectionProportion,
   };
 
   @override
@@ -120,7 +121,7 @@ class _SectionButton extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
           child: Text(
-            label.toUpperCase(),
+            label(context.l10n).toUpperCase(),
             style: AppTextStyles.label.copyWith(
               color: selected ? AppColors.white : AppColors.black,
               letterSpacing: 0.8,
@@ -149,14 +150,15 @@ class _ModelOptions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final tone = AvatarCustomizationOptions.tones[toneIndex];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _LabelRow(
-          title: 'Base anatomical rig',
-          detail: 'Active: ${profile.label}',
+          title: l10n.baseRig,
+          detail: l10n.activeProfile(profile.label(l10n)),
         ),
         const SizedBox(height: 8),
         Container(
@@ -180,9 +182,11 @@ class _ModelOptions extends StatelessWidget {
         ),
         const SizedBox(height: 18),
         _LabelRow(
-          title: 'Greyscale tone palette',
-          detail:
-              'Tone #${(toneIndex + 1).toString().padLeft(2, '0')} (${tone.name})',
+          title: l10n.tonePalette,
+          detail: l10n.toneDetail(
+            (toneIndex + 1).toString().padLeft(2, '0'),
+            l10n.tone(tone.name),
+          ),
         ),
         const SizedBox(height: 10),
         Row(
@@ -210,19 +214,16 @@ class _ModelOptions extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(14, 11, 12, 11),
               child: Row(
                 children: [
-                  const Expanded(
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'SUBDIVISION GEOMETRY',
+                          l10n.subdivisionGeometry,
                           style: AppTextStyles.label,
                         ),
-                        SizedBox(height: 4),
-                        Text(
-                          'LOD DETAILS PENDING UNITY INTEGRATION',
-                          style: AppTextStyles.eyebrow,
-                        ),
+                        const SizedBox(height: 4),
+                        Text(l10n.lodPending, style: AppTextStyles.eyebrow),
                       ],
                     ),
                   ),
@@ -270,7 +271,7 @@ class _ProfileOption extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 11),
             child: Text(
-              profile.label,
+              profile.label(context.l10n),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
@@ -302,9 +303,9 @@ class _ToneSwatch extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: tone.name,
+      label: context.l10n.tone(tone.name),
       child: Tooltip(
-        message: tone.name,
+        message: context.l10n.tone(tone.name),
         child: Material(
           color: tone.color,
           shape: CircleBorder(
@@ -349,14 +350,15 @@ class _BodyShapeOptions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const _LabelRow(title: 'Body configuration', detail: 'Local selection'),
+        _LabelRow(title: l10n.bodyConfiguration, detail: l10n.localSelection),
         const SizedBox(height: 10),
         for (final shape in AvatarCustomizationOptions.bodyShapes) ...[
           _SelectableRow(
-            label: shape.toUpperCase(),
+            label: l10n.bodyShape(shape).toUpperCase(),
             selected: shape == selectedShape,
             onTap: () => onShapeChanged(shape),
           ),
@@ -364,7 +366,7 @@ class _BodyShapeOptions extends StatelessWidget {
         ],
         const SizedBox(height: 5),
         Text(
-          'Body shape changes will apply after the avatar system is connected.',
+          l10n.bodyShapeNote,
           style: AppTextStyles.eyebrow.copyWith(letterSpacing: 0.6),
         ),
       ],
@@ -391,31 +393,32 @@ class _ProportionOptions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Column(
       children: [
         _DimensionSlider(
-          label: 'Height',
+          label: l10n.dimHeight,
           value: heightCm,
           min: 150,
           max: 200,
           onChanged: onHeightChanged,
         ),
         _DimensionSlider(
-          label: 'Chest',
+          label: l10n.dimChest,
           value: chestCm,
           min: 70,
           max: 120,
           onChanged: onChestChanged,
         ),
         _DimensionSlider(
-          label: 'Waist',
+          label: l10n.dimWaist,
           value: waistCm,
           min: 50,
           max: 100,
           onChanged: onWaistChanged,
         ),
         Text(
-          'Proportions are preview controls only; Unity is not connected.',
+          l10n.proportionsNote,
           style: AppTextStyles.eyebrow.copyWith(letterSpacing: 0.6),
         ),
       ],
@@ -461,7 +464,7 @@ class _DimensionSlider extends StatelessWidget {
         SizedBox(
           width: 48,
           child: Text(
-            '${value.round()} CM',
+            context.l10n.cmValue('${value.round()}'),
             textAlign: TextAlign.right,
             style: AppTextStyles.label.copyWith(fontSize: 9),
           ),

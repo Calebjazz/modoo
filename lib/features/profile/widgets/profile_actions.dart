@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 
@@ -26,18 +27,18 @@ class ProfileActions extends StatelessWidget {
       children: [
         _ActionRow(
           icon: Icons.sync_rounded,
-          label: 'Sync Wardrobe with Cloud',
-          trailing: 'OFFLINE',
+          label: context.l10n.syncWardrobe,
+          trailing: context.l10n.offline,
           onPressed: onSync,
         ),
         _ActionRow(
           icon: Icons.camera_alt_outlined,
-          label: 'Export 3D Lookbook (4K)',
+          label: context.l10n.exportLookbook,
           onPressed: onExport,
         ),
         _ActionRow(
           icon: Icons.security_rounded,
-          label: 'Security & WebGL Permissions',
+          label: context.l10n.securityPermissions,
           onPressed: onSecurity,
           showDivider: false,
         ),

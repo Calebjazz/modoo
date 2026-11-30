@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_text_styles.dart';
 
 class ProfileStats extends StatelessWidget {
@@ -23,9 +24,13 @@ class ProfileStats extends StatelessWidget {
     padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 5),
     child: Row(
       children: [
-        _Stat(value: '$savedLooks', label: 'SAVED LOOKS'),
-        _Stat(value: '$garments', label: 'GARMENTS', highlighted: true),
-        _Stat(value: '$avatars', label: '3D AVATARS'),
+        _Stat(value: '$savedLooks', label: context.l10n.statSavedLooks),
+        _Stat(
+          value: '$garments',
+          label: context.l10n.statGarments,
+          highlighted: true,
+        ),
+        _Stat(value: '$avatars', label: context.l10n.stat3dAvatars),
       ],
     ),
   );

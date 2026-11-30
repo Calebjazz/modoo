@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../home/models/home_models.dart';
@@ -26,11 +27,11 @@ class ProfileLookbookSection extends StatelessWidget {
     children: [
       ProfileSectionHeader(
         icon: Icons.layers_outlined,
-        title: 'RECENT 3D SIMULATIONS',
+        title: context.l10n.recent3dSimulations,
         trailing: TextButton(
           onPressed: onViewAll,
           child: Text(
-            'VIEW ALL ($totalCount)',
+            context.l10n.viewAllCount(totalCount),
             style: AppTextStyles.eyebrow.copyWith(color: AppColors.grey),
           ),
         ),

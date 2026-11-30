@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../shared/widgets/media_placeholder.dart';
@@ -20,6 +21,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
   String _query = '';
 
   List<WardrobeGarment> get _visibleGarments {
+    final l10n = context.l10n;
     final normalizedQuery = _query.trim().toLowerCase();
     return WardrobeCatalog.items
         .where((garment) {
@@ -30,7 +32,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
               _selectedMaterials.contains(garment.material);
           final matchesQuery =
               normalizedQuery.isEmpty ||
-              '${garment.name} ${garment.category.label} ${garment.material} '
+              '${garment.name} ${garment.category.label(l10n)} ${garment.material} '
                       '${garment.finish}'
                   .toLowerCase()
                   .contains(normalizedQuery);
@@ -62,6 +64,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
             .toSet()
             .toList()
           ..sort();
+    final l10n = context.l10n;
     final result = await showModalBottomSheet<Set<String>>(
       context: context,
       backgroundColor: AppColors.white,
@@ -76,10 +79,10 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('FILTER ARCHIVE', style: AppTextStyles.label),
+                  Text(l10n.filterArchive, style: AppTextStyles.label),
                   const SizedBox(height: 18),
                   Text(
-                    'MATERIAL',
+                    l10n.material,
                     style: AppTextStyles.eyebrow.copyWith(
                       color: AppColors.black,
                     ),
@@ -117,11 +120,11 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                     children: [
                       TextButton(
                         onPressed: () => Navigator.pop(context, <String>{}),
-                        child: const Text('CLEAR'),
+                        child: Text(l10n.clear),
                       ),
                       const Spacer(),
                       PillButton(
-                        label: 'Apply filters',
+                        label: l10n.applyFilters,
                         onPressed: () => Navigator.pop(context, draft),
                       ),
                     ],
@@ -149,16 +152,15 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
 
   void _createLook() {
     if (_selectedGarments.isEmpty) {
-      _showNotice('Select one or more pieces to start a look.');
+      _showNotice(context.l10n.selectPiecesToStart);
       return;
     }
-    _showNotice(
-      '3D look assembly requires Unity and garment assets, which are not connected.',
-    );
+    _showNotice(context.l10n.lookAssemblyUnavailable);
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final garments = _visibleGarments;
     final activeCategoryCount = WardrobeCatalog.items
         .map((garment) => garment.category)
@@ -176,16 +178,14 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                 sliver: SliverList.list(
                   children: [
                     _ArchiveHeader(
-                      onAdd: () => _showNotice(
-                        'Add a piece after its licensed 3D garment asset is available.',
-                      ),
+                      onAdd: () => _showNotice(l10n.addPieceUnavailable),
                     ),
                     const SizedBox(height: 14),
                     Row(
                       children: [
                         Expanded(
                           child: _ArchiveStat(
-                            label: 'Total pieces',
+                            label: l10n.totalPieces,
                             value: WardrobeCatalog.items.length
                                 .toString()
                                 .padLeft(2, '0'),
@@ -194,7 +194,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                         const SizedBox(width: 4),
                         Expanded(
                           child: _ArchiveStat(
-                            label: 'Categories',
+                            label: l10n.categories,
                             value: activeCategoryCount.toString().padLeft(
                               2,
                               '0',
@@ -202,9 +202,9 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                           ),
                         ),
                         const SizedBox(width: 4),
-                        const Expanded(
+                        Expanded(
                           child: _ArchiveStat(
-                            label: 'Custom looks',
+                            label: l10n.customLooks,
                             value: '00',
                           ),
                         ),
@@ -233,7 +233,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                         scrollDirection: Axis.horizontal,
                         children: [
                           _CategoryChip(
-                            label: 'All',
+                            label: l10n.categoryAll,
                             count: _countFor(null),
                             selected: _category == null,
                             onTap: () => setState(() => _category = null),
@@ -241,7 +241,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                           for (final category in WardrobeCategory.values) ...[
                             const SizedBox(width: 6),
                             _CategoryChip(
-                              label: category.label,
+                              label: category.label(l10n),
                               count: _countFor(category),
                               selected: _category == category,
                               onTap: () => setState(() => _category = category),
@@ -260,7 +260,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                     child: Padding(
                       padding: const EdgeInsets.all(32),
                       child: Text(
-                        'NO PIECES MATCH YOUR SEARCH',
+                        l10n.noPiecesMatch,
                         style: AppTextStyles.eyebrow,
                         textAlign: TextAlign.center,
                       ),
@@ -277,9 +277,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
                         garment: garment,
                         selected: _selectedGarments.contains(garment.id),
                         onSelect: () => _toggleSelection(garment),
-                        onWear: () => _showNotice(
-                          '3D fitting is unavailable until Unity garment assets are connected.',
-                        ),
+                        onWear: () => _showNotice(l10n.fittingUnavailable),
                         onDetails: () => _showGarmentDetails(garment),
                       );
                     }, childCount: garments.length),
@@ -309,6 +307,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
   }
 
   void _showGarmentDetails(WardrobeGarment garment) {
+    final l10n = context.l10n;
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: AppColors.white,
@@ -321,7 +320,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                garment.category.label.toUpperCase(),
+                garment.category.label(l10n).toUpperCase(),
                 style: AppTextStyles.eyebrow,
               ),
               const SizedBox(height: 6),
@@ -330,12 +329,12 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
               Text(
                 '${garment.material} · ${garment.finish}\n'
                 '${garment.description}\n'
-                '3D garment asset not installed',
+                '${l10n.assetNotInstalled}',
                 style: AppTextStyles.body,
               ),
               const SizedBox(height: 18),
               PillButton(
-                label: 'Close',
+                label: l10n.close,
                 variant: PillButtonVariant.tonal,
                 expand: true,
                 onPressed: () => Navigator.pop(context),
@@ -363,12 +362,12 @@ class _ArchiveHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'ARCHIVE SYSTEM // SAMPLE CATALOG',
+                context.l10n.archiveSystem,
                 style: AppTextStyles.eyebrow.copyWith(letterSpacing: 1.4),
               ),
               const SizedBox(height: 4),
               Text(
-                'DIGITAL\nWARDROBE',
+                context.l10n.digitalWardrobe,
                 style: AppTextStyles.display.copyWith(
                   fontSize: 30,
                   height: 1,
@@ -444,7 +443,7 @@ class _SearchField extends StatelessWidget {
         onChanged: onChanged,
         style: AppTextStyles.body,
         decoration: InputDecoration(
-          hintText: 'Search garments by cut, material',
+          hintText: context.l10n.searchGarmentsHint,
           hintStyle: AppTextStyles.body.copyWith(fontSize: 11),
           prefixIcon: const Icon(Icons.search_rounded, size: 17),
           prefixIconConstraints: const BoxConstraints(
@@ -495,7 +494,9 @@ class _FilterButton extends StatelessWidget {
                 const Icon(Icons.tune_rounded, size: 15),
                 const SizedBox(width: 6),
                 Text(
-                  'FILTERS${count == 0 ? '' : ' ($count)'}',
+                  count == 0
+                      ? context.l10n.filters
+                      : context.l10n.filtersCount(count),
                   style: AppTextStyles.label.copyWith(
                     letterSpacing: 0.7,
                     fontSize: 9,
@@ -565,6 +566,7 @@ class WardrobeGarmentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Material(
       color: AppColors.white,
       borderRadius: BorderRadius.circular(18),
@@ -579,7 +581,7 @@ class WardrobeGarmentCard extends StatelessWidget {
               children: [
                 MediaPlaceholder(
                   icon: garment.icon,
-                  caption: '3D preview pending',
+                  caption: l10n.preview3dPending,
                 ),
                 Positioned(
                   left: 8,
@@ -595,7 +597,7 @@ class WardrobeGarmentCard extends StatelessWidget {
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
-                            'IN LOOK',
+                            l10n.inLook,
                             style: AppTextStyles.label.copyWith(
                               color: AppColors.white,
                               fontSize: 7,
@@ -611,8 +613,8 @@ class WardrobeGarmentCard extends StatelessWidget {
                     button: true,
                     selected: selected,
                     label: selected
-                        ? 'Remove ${garment.name} from look'
-                        : 'Add ${garment.name} to look',
+                        ? l10n.removeFromLook(garment.name)
+                        : l10n.addToLook(garment.name),
                     child: Material(
                       color: AppColors.white.withValues(alpha: 0.94),
                       shape: const CircleBorder(),
@@ -650,7 +652,7 @@ class WardrobeGarmentCard extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            'MATERIAL: ${garment.material}',
+                            l10n.materialLabel(garment.material),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTextStyles.label.copyWith(fontSize: 6),
@@ -679,7 +681,7 @@ class WardrobeGarmentCard extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          garment.category.label.toUpperCase(),
+                          garment.category.label(l10n).toUpperCase(),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppTextStyles.eyebrow.copyWith(
@@ -725,7 +727,7 @@ class WardrobeGarmentCard extends StatelessWidget {
                     children: [
                       Expanded(
                         child: PillButton(
-                          label: 'Wear',
+                          label: l10n.wear,
                           icon: Icons.accessibility_new_rounded,
                           expand: true,
                           onPressed: onWear,
@@ -736,7 +738,7 @@ class WardrobeGarmentCard extends StatelessWidget {
                         color: AppColors.surface,
                         shape: const CircleBorder(),
                         child: PopupMenuButton<String>(
-                          tooltip: 'More options for ${garment.name}',
+                          tooltip: l10n.moreOptionsFor(garment.name),
                           padding: EdgeInsets.zero,
                           constraints: const BoxConstraints.tightFor(
                             width: 34,
@@ -749,16 +751,19 @@ class WardrobeGarmentCard extends StatelessWidget {
                             if (value == 'select') onSelect();
                             if (value == 'wear') onWear();
                           },
-                          itemBuilder: (context) => const [
+                          itemBuilder: (context) => [
                             PopupMenuItem(
                               value: 'details',
-                              child: Text('Details'),
+                              child: Text(l10n.details),
                             ),
                             PopupMenuItem(
                               value: 'select',
-                              child: Text('Select for look'),
+                              child: Text(l10n.selectForLook),
                             ),
-                            PopupMenuItem(value: 'wear', child: Text('Wear')),
+                            PopupMenuItem(
+                              value: 'wear',
+                              child: Text(l10n.wear),
+                            ),
                           ],
                         ),
                       ),
@@ -782,9 +787,10 @@ class _CreateLookBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final status = selectedCount == 0
-        ? 'SELECT PIECES TO BEGIN'
-        : '$selectedCount PIECE${selectedCount == 1 ? '' : 'S'} SELECTED';
+        ? l10n.selectPiecesToBegin
+        : l10n.piecesSelected(selectedCount);
 
     return Material(
       color: const Color(0xFF2C2C2C),
@@ -810,7 +816,7 @@ class _CreateLookBar extends StatelessWidget {
             const SizedBox(width: 9),
             Expanded(
               child: Text(
-                '$status\nCREATE 3D LOOK',
+                '$status\n${l10n.create3dLook}',
                 maxLines: 2,
                 style: AppTextStyles.label.copyWith(
                   color: AppColors.white,
@@ -834,7 +840,7 @@ class _CreateLookBar extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text('CREATOR', style: AppTextStyles.button),
+                      Text(l10n.creator, style: AppTextStyles.button),
                       const SizedBox(width: 7),
                       const Icon(Icons.arrow_forward_rounded, size: 15),
                     ],

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/navigation/navigation_controller.dart';
 import '../../auth/controllers/auth_controller.dart';
 import '../../avatars/screens/avatar_customization_screen.dart';
@@ -19,6 +20,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final home = context.watch<HomeController>();
     final nav = context.read<NavigationController>();
     final firstName = context.watch<AuthController>().user?.firstName ?? '';
@@ -61,20 +63,20 @@ class HomeScreen extends StatelessWidget {
                 items: [
                   QuickAccessItem(
                     icon: Icons.checkroom_outlined,
-                    title: 'Wardrobe',
-                    caption: '${home.stats.wardrobeItems} ITEMS',
+                    title: l10n.homeQuickWardrobe,
+                    caption: l10n.homeQuickItems(home.stats.wardrobeItems),
                     onTap: () => nav.goTo(AppTab.wardrobe),
                   ),
                   QuickAccessItem(
                     icon: Icons.style_outlined,
-                    title: 'Saved Looks',
-                    caption: '${home.stats.savedLooks} BUILDS',
+                    title: l10n.homeQuickSavedLooks,
+                    caption: l10n.homeQuickBuilds(home.stats.savedLooks),
                     onTap: () => nav.goTo(AppTab.looks),
                   ),
                   QuickAccessItem(
                     icon: Icons.accessibility_new_rounded,
-                    title: 'Pose Lab',
-                    caption: '${home.stats.poses} ACTIVE',
+                    title: l10n.homeQuickPoseLab,
+                    caption: l10n.homeQuickActive(home.stats.poses),
                     onTap: openStudio,
                   ),
                 ],

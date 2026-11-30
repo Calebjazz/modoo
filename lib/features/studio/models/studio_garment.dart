@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
+
 enum StudioGarmentCategory { tops, bottoms, outerwear }
 
 enum StudioGarmentSlot { top, bottom, outerwear }
 
 extension StudioGarmentCategoryLabel on StudioGarmentCategory {
-  String get label => switch (this) {
-    StudioGarmentCategory.tops => 'Tops',
-    StudioGarmentCategory.bottoms => 'Bottoms',
-    StudioGarmentCategory.outerwear => 'Outerwear',
+  String label(AppLocalizations l10n) => switch (this) {
+    StudioGarmentCategory.tops => l10n.categoryTops,
+    StudioGarmentCategory.bottoms => l10n.categoryBottoms,
+    StudioGarmentCategory.outerwear => l10n.categoryOuterwear,
   };
 }
 
@@ -31,10 +33,10 @@ class StudioGarment {
   final StudioGarmentSlot slot;
   final IconData icon;
 
-  String get slotLabel => switch (slot) {
-    StudioGarmentSlot.top => 'Top',
-    StudioGarmentSlot.bottom => 'Btm',
-    StudioGarmentSlot.outerwear => 'Outer',
+  String slotLabel(AppLocalizations l10n) => switch (slot) {
+    StudioGarmentSlot.top => l10n.slotTop,
+    StudioGarmentSlot.bottom => l10n.slotBottom,
+    StudioGarmentSlot.outerwear => l10n.slotOuter,
   };
 }
 

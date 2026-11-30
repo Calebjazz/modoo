@@ -35,9 +35,9 @@ class Outfit {
       slot: ?StudioPreviewCatalog.byId(garmentIds[slot]),
   };
 
-  String get description => garments.isEmpty
-      ? 'No garments mounted'
-      : garments.values.map((garment) => garment.name).join(', ');
+  /// Comma-separated garment names; empty when no garment is mounted.
+  String get description =>
+      garments.values.map((garment) => garment.name).join(', ');
 
   Outfit copyWith({
     String? name,

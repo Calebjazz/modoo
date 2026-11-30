@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import 'profile_fidelity_picker.dart';
@@ -20,13 +21,25 @@ class _ProfilePreferencesState extends State<ProfilePreferences> {
   String _lighting = 'MONO-CONTRAST';
   static const _environments = ['MONO-CONTRAST', 'SOFT STUDIO', 'HIGH KEY'];
 
+  static String _lightingLabel(AppLocalizations l10n, String value) =>
+      switch (value) {
+        'SOFT STUDIO' => l10n.lightingSoftStudio,
+        'HIGH KEY' => l10n.lightingHighKey,
+        _ => l10n.lightingMonoContrast,
+      };
+
   @override
-  Widget build(BuildContext context) => Column(
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return _buildContent(l10n);
+  }
+
+  Widget _buildContent(AppLocalizations l10n) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      const ProfileSectionHeader(
+      ProfileSectionHeader(
         icon: Icons.settings_suggest_outlined,
-        title: '3D ENGINE PREFERENCES',
+        title: l10n.enginePreferences,
       ),
       const SizedBox(height: 12),
       Container(
@@ -38,8 +51,8 @@ class _ProfilePreferencesState extends State<ProfilePreferences> {
         child: Column(
           children: [
             ProfilePreferenceRow(
-              title: 'Cloth Simulation',
-              subtitle: 'Real-time Raytraced Physics',
+              title: l10n.clothSimulation,
+              subtitle: l10n.clothSimulationSubtitle,
               child: Switch(
                 value: _clothSimulation,
                 onChanged: (value) => setState(() => _clothSimulation = value),
@@ -47,8 +60,8 @@ class _ProfilePreferencesState extends State<ProfilePreferences> {
               ),
             ),
             ProfilePreferenceRow(
-              title: 'Turntable Orbit',
-              subtitle: 'Auto-spin in Studio View',
+              title: l10n.turntableOrbit,
+              subtitle: l10n.turntableOrbitSubtitle,
               child: Switch(
                 value: _turntableOrbit,
                 onChanged: (value) => setState(() => _turntableOrbit = value),
@@ -56,30 +69,32 @@ class _ProfilePreferencesState extends State<ProfilePreferences> {
               ),
             ),
             ProfilePreferenceRow(
-              title: 'Viewport Fidelity',
-              subtitle: 'Dynamic Resolution Cap',
+              title: l10n.viewportFidelity,
+              subtitle: l10n.viewportFidelitySubtitle,
               child: ProfileFidelityPicker(
                 value: _fidelity,
                 onChanged: (value) => setState(() => _fidelity = value),
               ),
             ),
             ProfilePreferenceRow(
-              title: 'Lighting Environment',
-              subtitle: 'Virtual HDR Key & Rim',
+              title: l10n.lightingEnvironment,
+              subtitle: l10n.lightingEnvironmentSubtitle,
               showDivider: false,
               child: PopupMenuButton<String>(
                 onSelected: (value) => setState(() => _lighting = value),
                 itemBuilder: (_) => _environments
                     .map(
-                      (value) =>
-                          PopupMenuItem(value: value, child: Text(value)),
+                      (value) => PopupMenuItem(
+                        value: value,
+                        child: Text(_lightingLabel(l10n, value)),
+                      ),
                     )
                     .toList(),
-                child: _LightingChip(label: _lighting),
+                child: _LightingChip(label: _lightingLabel(l10n, _lighting)),
               ),
             ),
             Text(
-              'Flutter preview controls only · saved in this session.',
+              l10n.previewControlsNote,
               style: AppTextStyles.eyebrow.copyWith(fontSize: 9),
             ),
             const SizedBox(height: 12),

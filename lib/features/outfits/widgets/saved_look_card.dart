@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../shared/widgets/media_placeholder.dart';
@@ -30,6 +31,7 @@ class SavedLookCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final itemCount = look.garments.length;
     return Container(
       decoration: BoxDecoration(
@@ -60,9 +62,10 @@ class SavedLookCard extends StatelessWidget {
                         child: Align(
                           alignment: Alignment.centerLeft,
                           child: _Pill(
-                            label:
-                                'LOOK ${number.toString().padLeft(2, '0')}'
-                                ' // ${look.name.toUpperCase()}',
+                            label: l10n.lookPill(
+                              number.toString().padLeft(2, '0'),
+                              look.name.toUpperCase(),
+                            ),
                             color: AppColors.black,
                           ),
                         ),
@@ -84,7 +87,7 @@ class SavedLookCard extends StatelessWidget {
                     ),
                     alignment: Alignment.center,
                     child: Text(
-                      '$itemCount ${itemCount == 1 ? 'ITEM' : 'ITEMS'} TAGGED',
+                      l10n.itemsTagged(itemCount),
                       style: AppTextStyles.label.copyWith(
                         color: AppColors.white,
                         fontSize: 9,
@@ -110,7 +113,9 @@ class SavedLookCard extends StatelessWidget {
                           Text(look.name, style: AppTextStyles.title),
                           const SizedBox(height: 4),
                           Text(
-                            look.description,
+                            look.garments.isEmpty
+                                ? l10n.noGarmentsMounted
+                                : look.description,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: AppTextStyles.caption.copyWith(
@@ -123,13 +128,13 @@ class SavedLookCard extends StatelessWidget {
                     ),
                     _RoundIcon(
                       icon: Icons.edit_outlined,
-                      tooltip: 'Edit in studio',
+                      tooltip: l10n.editInStudio,
                       onPressed: onEdit,
                     ),
                     const SizedBox(width: 6),
                     _RoundIcon(
                       icon: Icons.more_vert,
-                      tooltip: 'More options',
+                      tooltip: l10n.moreOptions,
                       onPressed: onMore,
                     ),
                   ],
@@ -139,7 +144,7 @@ class SavedLookCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: PillButton(
-                        label: 'Studio View',
+                        label: l10n.studioView,
                         icon: Icons.view_in_ar_outlined,
                         variant: PillButtonVariant.tonal,
                         expand: true,
@@ -149,7 +154,7 @@ class SavedLookCard extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: PillButton(
-                        label: 'Dress Avatar',
+                        label: l10n.dressAvatar,
                         icon: Icons.accessibility_new_rounded,
                         expand: true,
                         onPressed: onDress,

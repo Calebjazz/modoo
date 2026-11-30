@@ -1,40 +1,48 @@
-/// Form field validators shared across screens.
-abstract final class Validators {
+import '../localization/l10n.dart';
+
+/// Form field validators shared across screens, with translated messages.
+class Validators {
+  const Validators(this._l10n);
+
+  final AppLocalizations _l10n;
+
   static final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
   static const minPasswordLength = 8;
 
-  static String? fullName(String? value) {
+  String? fullName(String? value) {
     final v = value?.trim() ?? '';
-    if (v.isEmpty) return 'Enter your full name';
-    if (v.length < 2) return 'Name is too short';
+    if (v.isEmpty) return _l10n.validationEnterFullName;
+    if (v.length < 2) return _l10n.validationNameTooShort;
     return null;
   }
 
-  static String? email(String? value) {
+  String? email(String? value) {
     final v = value?.trim() ?? '';
-    if (v.isEmpty) return 'Enter your email address';
-    if (!_emailPattern.hasMatch(v)) return 'Enter a valid email address';
+    if (v.isEmpty) return _l10n.validationEnterEmail;
+    if (!_emailPattern.hasMatch(v)) return _l10n.validationInvalidEmail;
     return null;
   }
 
-  static String? password(String? value) {
-    if (value == null || value.isEmpty) return 'Enter your password';
+  String? password(String? value) {
+    if (value == null || value.isEmpty) return _l10n.validationEnterPassword;
     return null;
   }
 
-  static String? newPassword(String? value) {
-    if (value == null || value.isEmpty) return 'Create a password';
+  String? newPassword(String? value) {
+    if (value == null || value.isEmpty) return _l10n.validationCreatePassword;
     if (value.length < minPasswordLength) {
-      return 'Use at least $minPasswordLength characters';
+      return _l10n.validationPasswordMinLength(minPasswordLength);
     }
     return null;
   }
 
-  static String? Function(String?) confirmPassword(String Function() original) {
+  String? Function(String?) confirmPassword(String Function() original) {
     return (value) {
-      if (value == null || value.isEmpty) return 'Confirm your password';
-      if (value != original()) return 'Passwords do not match';
+      if (value == null || value.isEmpty) {
+        return _l10n.validationConfirmPassword;
+      }
+      if (value != original()) return _l10n.validationPasswordsMismatch;
       return null;
     };
   }

@@ -5,6 +5,7 @@ import 'package:modoo/features/studio/models/studio_garment.dart';
 import 'package:modoo/main.dart';
 
 import 'fake_auth_repository.dart';
+import 'fake_locale_repository.dart';
 import 'fake_outfit_repository.dart';
 
 final _elena = AppUser(
@@ -32,6 +33,7 @@ Future<FakeOutfitRepository> _pumpApp(WidgetTester tester) async {
     ModooApp(
       authRepository: FakeAuthRepository(signedIn: _elena),
       outfitRepository: outfits,
+      localeRepository: FakeLocaleRepository(),
     ),
   );
   await tester.pumpAndSettle();

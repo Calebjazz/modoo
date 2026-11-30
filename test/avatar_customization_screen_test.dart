@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:modoo/l10n/app_localizations.dart';
 import 'package:modoo/features/avatars/screens/avatar_customization_screen.dart';
 
 void _phoneSize(WidgetTester tester) {
@@ -14,7 +15,11 @@ void main() {
   ) async {
     _phoneSize(tester);
     await tester.pumpWidget(
-      const MaterialApp(home: AvatarCustomizationScreen()),
+      const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: AvatarCustomizationScreen(),
+      ),
     );
 
     expect(find.text('ACTIVE: FEMALE [AURA]'), findsOneWidget);
@@ -45,7 +50,11 @@ void main() {
   ) async {
     _phoneSize(tester);
     await tester.pumpWidget(
-      const MaterialApp(home: AvatarCustomizationScreen()),
+      const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: AvatarCustomizationScreen(),
+      ),
     );
 
     await tester.ensureVisible(find.text('APPLY TO STUDIO VIEWPORT'));

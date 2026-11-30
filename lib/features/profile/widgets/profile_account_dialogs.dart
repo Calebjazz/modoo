@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../auth/controllers/auth_controller.dart';
 
@@ -13,27 +14,28 @@ abstract final class ProfileAccountDialogs {
     final formKey = GlobalKey<FormState>();
     var enteredName = currentName;
     final auth = context.read<AuthController>();
+    final l10n = context.l10n;
     final name = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Edit identity'),
+        title: Text(l10n.editIdentityTitle),
         content: Form(
           key: formKey,
           child: TextFormField(
             initialValue: currentName,
             autofocus: true,
             textCapitalization: TextCapitalization.words,
-            decoration: const InputDecoration(labelText: 'Full name'),
+            decoration: InputDecoration(labelText: l10n.fullNameHint),
             onChanged: (value) => enteredName = value,
             validator: (value) => value == null || value.trim().isEmpty
-                ? 'Enter your name'
+                ? l10n.enterYourName
                 : null,
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('CANCEL'),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             onPressed: () {
@@ -41,7 +43,7 @@ abstract final class ProfileAccountDialogs {
                 Navigator.pop(context, enteredName.trim());
               }
             },
-            child: const Text('SAVE IDENTITY'),
+            child: Text(l10n.saveIdentity),
           ),
         ],
       ),
@@ -51,7 +53,7 @@ abstract final class ProfileAccountDialogs {
       await auth.updateDisplayName(name);
     } catch (error) {
       if (context.mounted) {
-        _message(context, 'Could not update identity: $error');
+        _message(context, l10n.couldNotUpdateIdentity('$error'));
       }
     }
   }
@@ -61,9 +63,12 @@ abstract final class ProfileAccountDialogs {
     String name,
     int? memberNumber,
   ) async {
-    final member = memberNumber == null ? '' : ' · Member #$memberNumber';
+    final l10n = context.l10n;
+    final member = memberNumber == null
+        ? ''
+        : ' · ${l10n.memberNumberShort('$memberNumber')}';
     await Clipboard.setData(ClipboardData(text: '$name$member · MODOO'));
-    if (context.mounted) _message(context, 'Profile details copied');
+    if (context.mounted) _message(context, l10n.profileCopied);
   }
 
   static Future<void> memberCard(
@@ -75,7 +80,7 @@ abstract final class ProfileAccountDialogs {
     context: context,
     builder: (context) => AlertDialog(
       icon: const Icon(Icons.qr_code_2_rounded, size: 32),
-      title: const Text('ATELIER MEMBER'),
+      title: Text(context.l10n.atelierMember),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -84,7 +89,9 @@ abstract final class ProfileAccountDialogs {
           Text(email, style: AppTextStyles.caption),
           const SizedBox(height: 10),
           Text(
-            'LOCAL MEMBER  //  ${memberNumber == null ? '—' : '#$memberNumber'}',
+            context.l10n.localMember(
+              memberNumber == null ? '—' : '#$memberNumber',
+            ),
             style: AppTextStyles.eyebrow,
           ),
         ],
@@ -92,7 +99,7 @@ abstract final class ProfileAccountDialogs {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('CLOSE'),
+          child: Text(context.l10n.close.toUpperCase()),
         ),
       ],
     ),
@@ -102,12 +109,12 @@ abstract final class ProfileAccountDialogs {
       showDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Not available yet'),
+          title: Text(context.l10n.notAvailableYet),
           content: Text(message),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('GOT IT'),
+              child: Text(context.l10n.gotIt),
             ),
           ],
         ),

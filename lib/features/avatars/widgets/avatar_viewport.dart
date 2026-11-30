@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../shared/widgets/tag_chip.dart';
@@ -31,6 +32,7 @@ class AvatarViewport extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Column(
       children: [
         Padding(
@@ -41,7 +43,7 @@ class AvatarViewport extends StatelessWidget {
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  'VIEWPORT: LOCAL PREVIEW',
+                  l10n.viewportLocalPreview,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.label.copyWith(letterSpacing: 1.1),
@@ -69,12 +71,12 @@ class AvatarViewport extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'DIMENSIONS // ATELIER RIG',
+                      l10n.dimensionsRig,
                       style: AppTextStyles.label.copyWith(letterSpacing: 0.8),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'H: ${heightCm}CM • C: ${chestCm}CM • W: ${waistCm}CM',
+                      l10n.dimensionsLine('$heightCm', '$chestCm', '$waistCm'),
                       style: AppTextStyles.eyebrow.copyWith(
                         color: const Color(0xFF555555),
                         letterSpacing: 0.7,
@@ -106,7 +108,7 @@ class AvatarViewport extends StatelessWidget {
                     ),
                     const SizedBox(height: 9),
                     Text(
-                      'UNITY VIEWPORT NOT CONNECTED · $avatarCode',
+                      l10n.unityNotConnected(avatarCode),
                       style: AppTextStyles.eyebrow.copyWith(
                         color: const Color(0xFF666666),
                         fontSize: 8,
@@ -120,8 +122,9 @@ class AvatarViewport extends StatelessWidget {
                 bottom: 10,
                 child: _ViewportTag(
                   icon: Icons.rotate_right_rounded,
-                  label:
-                      'POS: ${yawDegrees.toString().padLeft(3, ' ')}° Y-AXIS',
+                  label: l10n.yawPosition(
+                    yawDegrees.toString().padLeft(3, ' '),
+                  ),
                 ),
               ),
               Positioned(
@@ -137,17 +140,17 @@ class AvatarViewport extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       _RoundControl(
-                        tooltip: 'Rotate left',
+                        tooltip: l10n.rotateLeft,
                         icon: Icons.rotate_left_rounded,
                         onTap: () => onYawChanged(yawDegrees - 15),
                       ),
                       _RoundControl(
-                        tooltip: 'Recenter avatar',
+                        tooltip: l10n.recenterAvatar,
                         icon: Icons.center_focus_strong_outlined,
                         onTap: onRecenter,
                       ),
                       _RoundControl(
-                        tooltip: 'Rotate right',
+                        tooltip: l10n.rotateRight,
                         icon: Icons.rotate_right_rounded,
                         onTap: () => onYawChanged(yawDegrees + 15),
                       ),
@@ -214,7 +217,7 @@ class _FrameOption extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
           child: Text(
-            frame.label.toUpperCase(),
+            frame.label(context.l10n).toUpperCase(),
             style: AppTextStyles.label.copyWith(
               color: selected ? AppColors.white : AppColors.grey,
               fontSize: 8,

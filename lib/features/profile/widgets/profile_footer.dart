@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_info.dart';
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 
@@ -17,7 +18,7 @@ class ProfileFooter extends StatelessWidget {
           onPressed: onSignOut,
           style: TextButton.styleFrom(foregroundColor: AppColors.grey),
           child: Text(
-            'SIGN OUT OF ATELIER',
+            context.l10n.signOutOfAtelier,
             style: AppTextStyles.eyebrow.copyWith(letterSpacing: 1.4),
           ),
         ),

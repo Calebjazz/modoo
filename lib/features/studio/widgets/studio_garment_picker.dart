@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../models/studio_garment.dart';
@@ -22,6 +23,7 @@ class StudioGarmentPicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final items = StudioPreviewCatalog.items
         .where((item) => item.category == category)
         .toList(growable: false);
@@ -38,7 +40,7 @@ class StudioGarmentPicker extends StatelessWidget {
                   const SizedBox(width: 7),
                 _CategoryButton(
                   label:
-                      '${value.label} [${StudioPreviewCatalog.countIn(value)}]',
+                      '${value.label(l10n)} [${StudioPreviewCatalog.countIn(value)}]',
                   selected: category == value,
                   onTap: () => onCategoryChanged(value),
                 ),
@@ -57,12 +59,12 @@ class StudioGarmentPicker extends StatelessWidget {
             const SizedBox(width: 5),
             Expanded(
               child: Text(
-                'TAP TO FIT · DRAG ONTO PREVIEW',
+                l10n.tapToFit,
                 style: AppTextStyles.eyebrow.copyWith(fontSize: 8),
               ),
             ),
             Text(
-              'SAMPLE PICKS',
+              l10n.samplePicks,
               style: AppTextStyles.eyebrow.copyWith(fontSize: 8),
             ),
           ],
@@ -139,6 +141,7 @@ class _GarmentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final card = SizedBox(
       width: 128,
       child: Material(
@@ -171,7 +174,7 @@ class _GarmentCard extends StatelessWidget {
                       top: 5,
                       left: 5,
                       child: _PreviewBadge(
-                        label: isMounted ? 'Worn' : 'Preview only',
+                        label: isMounted ? l10n.worn : l10n.previewOnly,
                         selected: isMounted,
                       ),
                     ),
@@ -180,7 +183,7 @@ class _GarmentCard extends StatelessWidget {
                         top: 2,
                         right: 2,
                         child: IconButton(
-                          tooltip: 'Remove ${garment.name}',
+                          tooltip: l10n.removeGarment(garment.name),
                           onPressed: onRemoved,
                           icon: const Icon(
                             Icons.delete_outline_rounded,

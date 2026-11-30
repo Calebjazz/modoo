@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/validators.dart';
@@ -28,7 +29,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _password = TextEditingController();
   final _confirm = TextEditingController();
   bool _submitting = false;
-  String? _error;
+  AuthErrorCode? _error;
 
   @override
   void dispose() {
@@ -55,7 +56,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       // Signed in: AuthGate now shows the app underneath — drop this route.
       if (mounted) Navigator.of(context).popUntil((route) => route.isFirst);
     } on AuthException catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      if (mounted) setState(() => _error = e.code);
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -63,6 +64,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final validators = Validators(l10n);
     return AuthScaffold(
       showBack: true,
       child: Form(
@@ -71,59 +74,58 @@ class _RegisterScreenState extends State<RegisterScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const AuthHeader(
-                eyebrow: 'New atelier',
-                title: 'Create account',
-                subtitle: 'Set up your profile to save avatars and looks.',
+              AuthHeader(
+                eyebrow: l10n.registerEyebrow,
+                title: l10n.registerTitle,
+                subtitle: l10n.registerSubtitle,
               ),
               const SizedBox(height: 36),
               AppTextField(
                 controller: _name,
-                hint: 'Full name',
+                hint: l10n.fullNameHint,
                 icon: Icons.person_outline_rounded,
                 textCapitalization: TextCapitalization.words,
                 textInputAction: TextInputAction.next,
                 autofillHints: const [AutofillHints.name],
-                validator: Validators.fullName,
+                validator: validators.fullName,
               ),
               const SizedBox(height: 14),
               AppTextField(
                 controller: _email,
-                hint: 'Email address',
+                hint: l10n.emailHint,
                 icon: Icons.alternate_email_rounded,
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.next,
                 autofillHints: const [AutofillHints.email],
-                validator: Validators.email,
+                validator: validators.email,
               ),
               const SizedBox(height: 14),
               AppTextField(
                 controller: _password,
-                hint:
-                    'Password (min. ${Validators.minPasswordLength} characters)',
+                hint: l10n.newPasswordHint(Validators.minPasswordLength),
                 icon: Icons.lock_outline_rounded,
                 isPassword: true,
                 textInputAction: TextInputAction.next,
                 autofillHints: const [AutofillHints.newPassword],
-                validator: Validators.newPassword,
+                validator: validators.newPassword,
               ),
               const SizedBox(height: 14),
               AppTextField(
                 controller: _confirm,
-                hint: 'Confirm password',
+                hint: l10n.confirmPasswordHint,
                 icon: Icons.lock_outline_rounded,
                 isPassword: true,
                 textInputAction: TextInputAction.done,
-                validator: Validators.confirmPassword(() => _password.text),
+                validator: validators.confirmPassword(() => _password.text),
                 onSubmitted: (_) => _submit(),
               ),
               if (_error != null) ...[
                 const SizedBox(height: 16),
-                AuthMessage(_error!),
+                AuthMessage(l10n.authError(_error!)),
               ],
               const SizedBox(height: 28),
               PillButton(
-                label: 'Create account',
+                label: l10n.createAccount,
                 trailingIcon: Icons.arrow_forward_rounded,
                 expand: true,
                 loading: _submitting,
@@ -131,14 +133,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
               const SizedBox(height: 14),
               Text(
-                'Your account is stored only on this device.',
+                l10n.accountLocalNote,
                 textAlign: TextAlign.center,
                 style: AppTextStyles.caption.copyWith(color: AppColors.grey),
               ),
               const SizedBox(height: 8),
               AuthSwitchLink(
-                prompt: 'Already have an account?',
-                action: 'Sign in',
+                prompt: l10n.haveAccountPrompt,
+                action: l10n.signIn,
                 onTap: () => Navigator.of(context).pop(),
               ),
             ],

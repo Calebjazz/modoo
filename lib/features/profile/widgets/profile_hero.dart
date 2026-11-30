@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import 'profile_avatar_badge.dart';
@@ -25,6 +26,7 @@ class ProfileHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final initials = userName
         .trim()
         .split(RegExp(r'\s+'))
@@ -50,12 +52,12 @@ class ProfileHero extends StatelessWidget {
         ),
         if (memberNumber case final id?)
           Text(
-            'LOCAL ATELIER MEMBER  //  #$id',
+            l10n.localAtelierMember('$id'),
             style: AppTextStyles.eyebrow.copyWith(fontSize: 9),
           ),
         const SizedBox(height: 14),
-        const Text(
-          'Your studio, wardrobe and saved looks in one place.',
+        Text(
+          l10n.profileTagline,
           textAlign: TextAlign.center,
           style: AppTextStyles.body,
         ),
@@ -68,19 +70,19 @@ class ProfileHero extends StatelessWidget {
               onPressed: onEditIdentity,
               icon: const Icon(Icons.tune_rounded, size: 16),
               label: Text(
-                'EDIT IDENTITY',
+                l10n.editIdentity,
                 style: AppTextStyles.button.copyWith(color: AppColors.white),
               ),
               style: FilledButton.styleFrom(backgroundColor: AppColors.black),
             ),
             ProfileHeroIcon(
               icon: Icons.share_outlined,
-              tooltip: 'Copy profile details',
+              tooltip: l10n.copyProfileDetails,
               onPressed: onCopyProfile,
             ),
             ProfileHeroIcon(
               icon: Icons.qr_code_2_rounded,
-              tooltip: 'View atelier member card',
+              tooltip: l10n.viewMemberCard,
               onPressed: onMemberCard,
             ),
           ],

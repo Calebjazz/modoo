@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:modoo/l10n/app_localizations.dart';
 import 'package:modoo/features/outfits/controllers/outfits_controller.dart';
 import 'package:modoo/features/studio/controllers/studio_controller.dart';
 import 'package:modoo/features/studio/models/studio_garment.dart';
@@ -27,7 +28,11 @@ Future<(StudioController, FakeOutfitRepository)> _pumpStudio(
         ChangeNotifierProvider.value(value: outfits),
         ChangeNotifierProvider.value(value: studio),
       ],
-      child: const MaterialApp(home: Scaffold(body: StudioScreen())),
+      child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(body: StudioScreen()),
+      ),
     ),
   );
   return (studio, repository);

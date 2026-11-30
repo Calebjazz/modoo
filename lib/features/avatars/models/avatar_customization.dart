@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
+
 enum AvatarCustomizationSection { model, bodyShape, proportions }
 
 enum AvatarFrame {
-  full('Full'),
-  upper('Upper'),
-  head('Head');
+  full,
+  upper,
+  head;
 
-  const AvatarFrame(this.label);
-
-  final String label;
+  String label(AppLocalizations l10n) => switch (this) {
+    AvatarFrame.full => l10n.frameFull,
+    AvatarFrame.upper => l10n.frameUpper,
+    AvatarFrame.head => l10n.frameHead,
+  };
 }
 
 class AvatarProfile {
@@ -23,7 +27,8 @@ class AvatarProfile {
   final String name;
   final String type;
 
-  String get label => '${type.toUpperCase()} [$name]';
+  String label(AppLocalizations l10n) =>
+      '${l10n.avatarType(type).toUpperCase()} [$name]';
 }
 
 class AvatarTone {

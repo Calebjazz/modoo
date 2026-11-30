@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 
@@ -34,7 +35,7 @@ class ProfileAvatarBadge extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
             child: Text(
-              'ATELIER',
+              context.l10n.atelierBadge,
               style: AppTextStyles.label.copyWith(
                 color: AppColors.white,
                 fontSize: 9,

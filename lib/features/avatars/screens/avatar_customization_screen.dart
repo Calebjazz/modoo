@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../shared/widgets/pill_button.dart';
@@ -60,14 +61,15 @@ class _AvatarCustomizationScreenState extends State<AvatarCustomizationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: 'Back',
+          tooltip: l10n.back,
           onPressed: () => Navigator.of(context).maybePop(),
           icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
         ),
-        title: const Text('CUSTOMIZE'),
+        title: Text(l10n.customizeTitle),
         centerTitle: true,
         titleTextStyle: AppTextStyles.label.copyWith(
           letterSpacing: 1.4,
@@ -115,26 +117,24 @@ class _AvatarCustomizationScreenState extends State<AvatarCustomizationScreen> {
                   onHeightChanged: (value) => setState(() => _heightCm = value),
                   onChestChanged: (value) => setState(() => _chestCm = value),
                   onWaistChanged: (value) => setState(() => _waistCm = value),
-                  onMeshInfo: () => _showIntegrationMessage(
-                    'Subdivision geometry requires the Unity avatar integration.',
-                  ),
+                  onMeshInfo: () =>
+                      _showIntegrationMessage(l10n.subdivisionUnavailable),
                 ),
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                 child: PillButton(
-                  label: 'Apply to studio viewport',
+                  label: l10n.applyToStudioViewport,
                   icon: Icons.check_circle_outline_rounded,
                   expand: true,
-                  onPressed: () => _showIntegrationMessage(
-                    'Avatar changes cannot be applied until Unity is connected.',
-                  ),
+                  onPressed: () =>
+                      _showIntegrationMessage(l10n.avatarApplyUnavailable),
                 ),
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                 child: PillButton(
-                  label: 'Reset to atelier default',
+                  label: l10n.resetToDefault,
                   variant: PillButtonVariant.tonal,
                   expand: true,
                   onPressed: _resetToDefaults,

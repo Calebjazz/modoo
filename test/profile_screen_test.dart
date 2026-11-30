@@ -4,6 +4,7 @@ import 'package:modoo/features/auth/models/app_user.dart';
 import 'package:modoo/main.dart';
 
 import 'fake_auth_repository.dart';
+import 'fake_locale_repository.dart';
 import 'fake_outfit_repository.dart';
 
 void main() {
@@ -24,6 +25,7 @@ void main() {
       ModooApp(
         authRepository: repository,
         outfitRepository: FakeOutfitRepository(),
+        localeRepository: FakeLocaleRepository(),
       ),
     );
     await tester.pumpAndSettle();

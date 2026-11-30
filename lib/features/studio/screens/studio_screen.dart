@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../shared/widgets/pill_button.dart';
@@ -22,16 +23,14 @@ class StudioScreen extends StatelessWidget {
   }
 
   static void _showUnavailable(BuildContext context, String feature) =>
-      _message(
-        context,
-        '$feature requires the Unity preview, which is offline.',
-      );
+      _message(context, context.l10n.studioFeatureUnavailable(feature));
 
   static Future<void> _save(BuildContext context) async {
     final studio = context.read<StudioController>();
     final outfits = context.read<OutfitsController>();
+    final l10n = context.l10n;
     if (studio.mountedGarments.isEmpty) {
-      _message(context, 'Mount at least one garment before saving.');
+      _message(context, l10n.mountBeforeSaving);
       return;
     }
     final editing = studio.editing;
@@ -56,16 +55,24 @@ class StudioScreen extends StatelessWidget {
               garmentIds: studio.mountedGarmentIds,
             );
       studio.markSaved(saved);
-      if (context.mounted) _message(context, 'Saved "${saved.name}" to Looks.');
+      if (context.mounted) _message(context, l10n.savedToLooks(saved.name));
     } catch (error) {
-      if (context.mounted) _message(context, 'Could not save outfit: $error');
+      if (context.mounted) _message(context, l10n.couldNotSaveOutfit('$error'));
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final studio = context.watch<StudioController>();
-    final avatarLabel = studio.avatarId == 'AURA' ? 'FEM [AURA]' : 'MASC [KAI]';
+    final l10n = context.l10n;
+    final avatarLabel = studio.avatarId == 'AURA'
+        ? l10n.avatarFem
+        : l10n.avatarMasc;
+    final views = {
+      'FRONT': l10n.viewFront,
+      'SIDE': l10n.viewSide,
+      'BACK': l10n.viewBack,
+    };
     final editing = studio.editing;
 
     return SafeArea(
@@ -80,18 +87,16 @@ class StudioScreen extends StatelessWidget {
                 Expanded(
                   flex: 11,
                   child: _ChoiceSegment(
-                    choices: const ['FEM [AURA]', 'MASC [KAI]'],
-                    selected: avatarLabel,
-                    onSelected: (value) => studio.setAvatar(
-                      value == 'FEM [AURA]' ? 'AURA' : 'KAI',
-                    ),
+                    choices: {'AURA': l10n.avatarFem, 'KAI': l10n.avatarMasc},
+                    selected: studio.avatarId,
+                    onSelected: studio.setAvatar,
                   ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
                   flex: 10,
                   child: _ChoiceSegment(
-                    choices: const ['FRONT', 'SIDE', 'BACK'],
+                    choices: views,
                     selected: studio.view,
                     onSelected: studio.setView,
                   ),
@@ -106,13 +111,13 @@ class StudioScreen extends StatelessWidget {
                       ? Icons.tune_rounded
                       : Icons.edit_outlined,
                   label: editing == null
-                      ? 'PROP: S-02 STD'
-                      : 'EDITING: ${editing.name.toUpperCase()}',
+                      ? l10n.propStandard
+                      : l10n.editingOutfit(editing.name.toUpperCase()),
                 ),
                 const Spacer(),
-                const _InfoPill(
+                _InfoPill(
                   icon: Icons.rotate_right_rounded,
-                  label: 'FREE ORBIT',
+                  label: l10n.freeOrbit,
                 ),
               ],
             ),
@@ -121,7 +126,7 @@ class StudioScreen extends StatelessWidget {
               height: 292,
               child: StudioViewport(
                 avatarName: avatarLabel,
-                viewName: studio.view,
+                viewName: views[studio.view] ?? studio.view,
                 zoomPercent: studio.zoomPercent,
                 mountedGarments: studio.mountedGarments,
                 onZoomIn: studio.zoomIn,
@@ -138,7 +143,7 @@ class StudioScreen extends StatelessWidget {
                 const SizedBox(width: 5),
                 Expanded(
                   child: Text(
-                    'LOCAL PREVIEW · GARMENTS ARE NOT RENDERED IN 3D YET',
+                    l10n.localPreviewNote,
                     style: AppTextStyles.eyebrow.copyWith(fontSize: 8),
                   ),
                 ),
@@ -158,7 +163,7 @@ class StudioScreen extends StatelessWidget {
                 TextButton.icon(
                   onPressed: studio.resetLook,
                   icon: const Icon(Icons.refresh_rounded, size: 16),
-                  label: const Text('RESET LOOK'),
+                  label: Text(l10n.resetLook),
                   style: TextButton.styleFrom(
                     foregroundColor: AppColors.grey,
                     textStyle: AppTextStyles.button,
@@ -168,8 +173,9 @@ class StudioScreen extends StatelessWidget {
                 ),
                 const Spacer(),
                 IconButton(
-                  tooltip: 'Capture preview',
-                  onPressed: () => _showUnavailable(context, 'Preview capture'),
+                  tooltip: l10n.capturePreview,
+                  onPressed: () =>
+                      _showUnavailable(context, l10n.featurePreviewCapture),
                   icon: const Icon(Icons.camera_alt_outlined),
                   style: IconButton.styleFrom(
                     backgroundColor: AppColors.surface,
@@ -178,7 +184,7 @@ class StudioScreen extends StatelessWidget {
                 const SizedBox(width: 5),
                 Expanded(
                   child: PillButton(
-                    label: 'Save outfit',
+                    label: l10n.saveOutfit,
                     icon: Icons.bookmark_border_rounded,
                     expand: true,
                     onPressed: () => _save(context),
@@ -200,7 +206,8 @@ class _ChoiceSegment extends StatelessWidget {
     required this.onSelected,
   });
 
-  final List<String> choices;
+  /// Value → display label.
+  final Map<String, String> choices;
   final String selected;
   final ValueChanged<String> onSelected;
 
@@ -214,7 +221,7 @@ class _ChoiceSegment extends StatelessWidget {
       ),
       child: Row(
         children: [
-          for (final choice in choices)
+          for (final MapEntry(key: choice, value: label) in choices.entries)
             Expanded(
               child: Semantics(
                 button: true,
@@ -233,7 +240,7 @@ class _ChoiceSegment extends StatelessWidget {
                         vertical: 8,
                       ),
                       child: Text(
-                        choice,
+                        label,
                         textAlign: TextAlign.center,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,

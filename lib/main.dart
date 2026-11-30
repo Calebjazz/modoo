@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 
 import 'core/constants/app_info.dart';
 import 'core/database/app_database.dart';
+import 'core/localization/l10n.dart';
+import 'core/localization/locale_controller.dart';
+import 'core/localization/locale_repository.dart';
 import 'core/navigation/navigation_controller.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/controllers/auth_controller.dart';
@@ -22,6 +26,7 @@ Future<void> main() async {
     ModooApp(
       authRepository: SqliteAuthRepository(database),
       outfitRepository: SqliteOutfitRepository(database),
+      localeRepository: SqliteLocaleRepository(database),
     ),
   );
 }
@@ -31,16 +36,21 @@ class ModooApp extends StatelessWidget {
     super.key,
     required this.authRepository,
     required this.outfitRepository,
+    required this.localeRepository,
   });
 
   final AuthRepository authRepository;
   final OutfitRepository outfitRepository;
+  final LocaleRepository localeRepository;
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => AuthController(authRepository)),
+        ChangeNotifierProvider(
+          create: (_) => LocaleController(localeRepository),
+        ),
         ChangeNotifierProvider(create: (_) => NavigationController()),
         ChangeNotifierProvider(create: (_) => HomeController()),
         ChangeNotifierProxyProvider<AuthController, OutfitsController>(
@@ -52,11 +62,21 @@ class ModooApp extends StatelessWidget {
           update: (_, auth, studio) => studio!..bindUser(auth.user?.id),
         ),
       ],
-      child: MaterialApp(
-        title: AppInfo.name,
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.light,
-        home: const AuthGate(),
+      child: Consumer<LocaleController>(
+        builder: (context, localeController, _) => MaterialApp(
+          title: AppInfo.name,
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light,
+          locale: localeController.locale,
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          home: const AuthGate(),
+        ),
       ),
     );
   }

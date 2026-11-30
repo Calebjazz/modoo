@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/localization/l10n.dart';
 import '../../../core/utils/validators.dart';
 import '../../../shared/widgets/app_text_field.dart';
 import '../../../shared/widgets/pill_button.dart';
@@ -25,7 +26,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   bool _submitting = false;
-  String? _error;
+  AuthErrorCode? _error;
 
   @override
   void dispose() {
@@ -47,7 +48,7 @@ class _LoginScreenState extends State<LoginScreen> {
       );
       TextInput.finishAutofillContext();
     } on AuthException catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      if (mounted) setState(() => _error = e.code);
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -60,6 +61,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final validators = Validators(l10n);
     return AuthScaffold(
       child: Form(
         key: _formKey,
@@ -67,39 +70,39 @@ class _LoginScreenState extends State<LoginScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const AuthHeader(
-                eyebrow: 'Studio atelier',
-                title: 'Welcome back',
-                subtitle: 'Sign in to continue styling your avatar.',
+              AuthHeader(
+                eyebrow: l10n.loginEyebrow,
+                title: l10n.loginTitle,
+                subtitle: l10n.loginSubtitle,
               ),
               const SizedBox(height: 36),
               AppTextField(
                 controller: _email,
-                hint: 'Email address',
+                hint: l10n.emailHint,
                 icon: Icons.alternate_email_rounded,
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.next,
                 autofillHints: const [AutofillHints.email],
-                validator: Validators.email,
+                validator: validators.email,
               ),
               const SizedBox(height: 14),
               AppTextField(
                 controller: _password,
-                hint: 'Password',
+                hint: l10n.passwordHint,
                 icon: Icons.lock_outline_rounded,
                 isPassword: true,
                 textInputAction: TextInputAction.done,
                 autofillHints: const [AutofillHints.password],
-                validator: Validators.password,
+                validator: validators.password,
                 onSubmitted: (_) => _submit(),
               ),
               if (_error != null) ...[
                 const SizedBox(height: 16),
-                AuthMessage(_error!),
+                AuthMessage(l10n.authError(_error!)),
               ],
               const SizedBox(height: 28),
               PillButton(
-                label: 'Sign in',
+                label: l10n.signIn,
                 trailingIcon: Icons.arrow_forward_rounded,
                 expand: true,
                 loading: _submitting,
@@ -107,8 +110,8 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 20),
               AuthSwitchLink(
-                prompt: "Don't have an account?",
-                action: 'Create one',
+                prompt: l10n.noAccountPrompt,
+                action: l10n.createOne,
                 onTap: _openRegister,
               ),
             ],

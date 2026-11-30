@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../localization/l10n.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import 'navigation_controller.dart';
@@ -17,6 +18,7 @@ class ModooBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     Widget item(AppTab tab, IconData icon, String label) => Expanded(
       child: _NavItem(
         icon: icon,
@@ -37,16 +39,20 @@ class ModooBottomNav extends StatelessWidget {
           height: 68,
           child: Row(
             children: [
-              item(AppTab.home, Icons.grid_view_outlined, 'HOME'),
-              item(AppTab.wardrobe, Icons.checkroom_outlined, 'WARDROBE'),
+              item(AppTab.home, Icons.grid_view_outlined, l10n.navHome),
+              item(AppTab.wardrobe, Icons.checkroom_outlined, l10n.navWardrobe),
               Expanded(
                 child: _StudioItem(
                   selected: current == AppTab.studio,
                   onTap: () => onSelected(AppTab.studio),
                 ),
               ),
-              item(AppTab.looks, Icons.style_outlined, 'LOOKS'),
-              item(AppTab.profile, Icons.person_outline_rounded, 'PROFILE'),
+              item(AppTab.looks, Icons.style_outlined, l10n.navLooks),
+              item(
+                AppTab.profile,
+                Icons.person_outline_rounded,
+                l10n.navProfile,
+              ),
             ],
           ),
         ),
@@ -100,10 +106,11 @@ class _StudioItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final label = context.l10n.navStudio;
     return Semantics(
       button: true,
       selected: selected,
-      label: 'STUDIO',
+      label: label,
       excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
@@ -129,7 +136,7 @@ class _StudioItem extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                'STUDIO',
+                label,
                 style: AppTextStyles.navLabel.copyWith(
                   color: selected ? AppColors.black : AppColors.grey,
                 ),
