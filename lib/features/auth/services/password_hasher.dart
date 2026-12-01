@@ -31,9 +31,16 @@ class PasswordHasher {
     final parts = stored.split(r'$');
     if (parts.length != 4 || parts[0] != _scheme) return false;
     final rounds = int.tryParse(parts[1]);
-    if (rounds == null) return false;
-    final salt = base64.decode(parts[2]);
-    final expected = base64.decode(parts[3]);
+    if (rounds == null || rounds < 1) return false;
+    final List<int> salt;
+    final List<int> expected;
+    try {
+      salt = base64.decode(parts[2]);
+      expected = base64.decode(parts[3]);
+    } on FormatException {
+      return false;
+    }
+    if (expected.isEmpty) return false;
     final pwd = utf8.encode(password);
     final actual = await Isolate.run(
       () => _pbkdf2(pwd, salt, rounds, expected.length),

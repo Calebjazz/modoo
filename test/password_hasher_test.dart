@@ -22,4 +22,17 @@ void main() {
         r'pbkdf2_sha256$1$c2FsdA==$Eg+2z/z4syxD5yJSVsT4N6hlSMkszDVICAWYfLcL4Xs=';
     expect(await hasher.verify('password', stored), isTrue);
   });
+
+  test('rejects malformed stored hashes instead of throwing', () async {
+    for (final stored in [
+      '',
+      'plain-text',
+      r'pbkdf2_sha256$abc$c2FsdA==$AAAA',
+      r'pbkdf2_sha256$0$c2FsdA==$AAAA',
+      r'pbkdf2_sha256$1$not base64!$AAAA',
+      r'pbkdf2_sha256$1$c2FsdA==$',
+    ]) {
+      expect(await hasher.verify('password', stored), isFalse, reason: stored);
+    }
+  });
 }
