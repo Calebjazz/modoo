@@ -1,11 +1,11 @@
 {
-    "name": "modoo",
-    "short_name": "modoo",
+    "name": "MODOO",
+    "short_name": "MODOO",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "3D virtual fashion studio. Wear it your way.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
